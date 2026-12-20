@@ -11,11 +11,11 @@ export function EnquirySection({
   defaultCourse?: string;
 }) {
   return (
-    <section id="enquiry" className="bg-plum-100/55 py-18 lg:py-22">
+    <section id="enquiry" className="overflow-x-hidden bg-plum-100/55 py-14 sm:py-18 lg:py-22">
       <div className="container-x">
-        <div className="grid overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-2xl lg:grid-cols-[0.95fr_1.15fr]">
+        <div className="grid w-full min-w-0 overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-2xl lg:grid-cols-[0.95fr_1.15fr]">
           {/* Rich plum editorial left column */}
-          <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-6 text-white sm:p-10 lg:p-12">
+          <div className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-6 text-white sm:p-10 lg:p-12">
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-gold-400/15 blur-2xl" />
             <span aria-hidden className="pointer-events-none absolute -bottom-20 -left-12 size-64 rounded-full bg-plum-500/30 blur-2xl" />
             <div className="relative">
@@ -44,15 +44,15 @@ export function EnquirySection({
               </ul>
             </div>
 
-            <div className="relative mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:flex-wrap">
-              <a href={site.phoneHref} className="btn btn-gold !py-2.5 text-xs font-bold">
-                <PhoneIcon className="size-4" /> {site.phone}
+            <div className="relative mt-8 flex min-w-0 flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:flex-wrap">
+              <a href={site.phoneHref} className="btn btn-gold w-full justify-center !py-2.5 text-xs font-bold sm:w-auto">
+                <PhoneIcon className="size-4 shrink-0" /> {site.phone}
               </a>
               <a
                 href={whatsappLink(`Hello ${site.name}, I would like counselling details.`)}
                 target="_blank"
                 rel="noopener"
-                className="btn btn-ghost !py-2.5 text-xs"
+                className="btn btn-ghost w-full justify-center !py-2.5 text-xs sm:w-auto"
               >
                 <WhatsAppIcon className="size-5 shrink-0 text-[#25D366]" /> WhatsApp Desk
               </a>
@@ -60,7 +60,7 @@ export function EnquirySection({
           </div>
 
           {/* Crisp white admissions form right column */}
-          <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+          <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12">
             <p className="text-xs font-semibold tracking-wide text-plum-600">
               Quick WhatsApp Enquiry
             </p>

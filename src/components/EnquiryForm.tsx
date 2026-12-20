@@ -65,12 +65,12 @@ export function EnquiryForm({
     "w-full rounded-xl border border-plum-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition focus:border-plum-600 focus:outline-none focus:ring-2 focus:ring-plum-200";
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3.5 sm:grid-cols-2">
-      <label>
+    <form onSubmit={onSubmit} className="grid min-w-0 gap-3.5 sm:grid-cols-2">
+      <label className="min-w-0">
         <span className="sr-only">Full name</span>
         <input name="name" required autoComplete="name" placeholder="Full name" suppressHydrationWarning className={field} />
       </label>
-      <label>
+      <label className="min-w-0">
         <span className="sr-only">Mobile number</span>
         <input
           name="phone"
@@ -86,7 +86,7 @@ export function EnquiryForm({
         />
       </label>
 
-      <div ref={dropdownRef} className="relative">
+      <div ref={dropdownRef} className="relative min-w-0">
         <input type="hidden" name="course" value={selected} />
         <button
           type="button"
@@ -180,7 +180,7 @@ export function EnquiryForm({
         )}
       </div>
 
-      <label>
+      <label className="min-w-0">
         <span className="sr-only">City</span>
         <input name="city" autoComplete="address-level2" placeholder="City" suppressHydrationWarning className={field} />
       </label>
