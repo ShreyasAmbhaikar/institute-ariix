@@ -15,7 +15,7 @@ export function EnquirySection({
       <div className="container-x">
         <div className="grid overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-2xl lg:grid-cols-[0.95fr_1.15fr]">
           {/* Rich plum editorial left column */}
-          <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-8 text-white sm:p-10 lg:p-12">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-6 text-white sm:p-10 lg:p-12">
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-gold-400/15 blur-2xl" />
             <span aria-hidden className="pointer-events-none absolute -bottom-20 -left-12 size-64 rounded-full bg-plum-500/30 blur-2xl" />
             <div className="relative">
@@ -60,7 +60,7 @@ export function EnquirySection({
           </div>
 
           {/* Crisp white admissions form right column */}
-          <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+          <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
             <p className="text-xs font-semibold tracking-wide text-plum-600">
               Quick WhatsApp Enquiry
             </p>
