@@ -155,15 +155,14 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 {course.highlights.map((item, idx) => {
                   const Icon = highlightIcons[idx % highlightIcons.length];
                   return (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3.5 rounded-xl border border-gold-300/60 bg-gold-200/40 p-4 transition duration-200 hover:-translate-y-0.5 hover:bg-gold-200/60"
-                    >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-plum-900 text-gold-300">
-                        <Icon className="size-5" />
-                      </span>
-                      <p className="text-sm font-semibold leading-snug text-plum-900">{item}</p>
-                    </div>
+                    <Reveal key={item} delay={idx * 60}>
+                      <div className="group flex h-full items-start gap-3.5 rounded-xl border border-gold-300/70 bg-gold-200/40 p-4 transition duration-200 hover:-translate-y-0.5 hover:bg-gold-200/65">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-plum-700 shadow-xs ring-1 ring-gold-400/70 transition-colors duration-200 group-hover:bg-plum-700 group-hover:text-white group-hover:ring-plum-700">
+                          <Icon className="size-[18px]" />
+                        </span>
+                        <p className="text-sm font-semibold leading-snug text-plum-900">{item}</p>
+                      </div>
+                    </Reveal>
                   );
                 })}
               </div>
@@ -465,18 +464,17 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           </div>
 
           <ul className="grid gap-x-8 gap-y-2 divide-y divide-plum-100 border-y border-plum-100 sm:grid-cols-2 sm:divide-y-0">
-            {whyAiams.map(({ title, text, Icon }) => (
-              <li
-                key={title}
-                className="flex items-start gap-4 border-b border-plum-100 py-6 transition duration-200 hover:translate-x-1"
-              >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-plum-900 text-gold-300 shadow-xs">
-                  <Icon className="size-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
-                </div>
+            {whyAiams.map(({ title, text, Icon }, idx) => (
+              <li key={title} className="border-b border-plum-100 py-6">
+                <Reveal delay={idx * 50} className="group flex items-start gap-4 transition duration-200 hover:translate-x-1">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-plum-100 text-plum-700 ring-1 ring-plum-200/90 transition-colors duration-200 group-hover:bg-plum-700 group-hover:text-white group-hover:ring-plum-700">
+                    <Icon className="size-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>

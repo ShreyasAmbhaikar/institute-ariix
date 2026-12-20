@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type JumpSection = {
   id: string;
@@ -9,6 +9,7 @@ export type JumpSection = {
 
 export function CourseJumpNav({ items }: { items: JumpSection[] }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
+  const navListRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const sections = items
@@ -16,21 +17,47 @@ export function CourseJumpNav({ items }: { items: JumpSection[] }) {
       .filter((el): el is HTMLElement => Boolean(el));
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-140px 0px -60% 0px", threshold: [0, 0.2, 0.5] },
-    );
+    let ticking = false;
+    function updateActive() {
+      ticking = false;
+      const offset = 180;
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      if (scrollBottom >= docHeight - 80) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+
+      let current = sections[0].id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= offset) {
+          current = sec.id;
+        }
+      }
+      setActive(current);
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateActive);
+      }
+    }
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [items]);
+
+  useEffect(() => {
+    const activeLink = navListRef.current?.querySelector<HTMLAnchorElement>('[aria-current="location"]');
+    activeLink?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }, [active]);
 
   return (
     <nav
@@ -38,7 +65,7 @@ export function CourseJumpNav({ items }: { items: JumpSection[] }) {
       className="sticky top-20 z-30 border-b border-plum-200/80 bg-white/95 shadow-xs backdrop-blur-xs"
     >
       <div className="container-x overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <ul className="flex min-w-max items-center gap-1 sm:gap-2">
+        <ul ref={navListRef} className="flex min-w-max items-center gap-1 sm:gap-2">
           {items.map((item) => {
             const isCurrent = active === item.id;
             return (
@@ -48,12 +75,16 @@ export function CourseJumpNav({ items }: { items: JumpSection[] }) {
                   onClick={() => setActive(item.id)}
                   aria-current={isCurrent ? "location" : undefined}
                   className={`relative block whitespace-nowrap px-3 py-4 text-sm font-semibold transition-colors sm:px-4 ${
-                    isCurrent
-                      ? "text-plum-800 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-plum-700"
-                      : "text-slate-600 hover:text-plum-800"
+                    isCurrent ? "text-plum-800" : "text-slate-600 hover:text-plum-800"
                   }`}
                 >
                   {item.label}
+                  {isCurrent && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-plum-700"
+                    />
+                  )}
                 </a>
               </li>
             );
