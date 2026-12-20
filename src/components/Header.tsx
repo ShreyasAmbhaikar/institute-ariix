@@ -13,16 +13,6 @@ const primaryLinks = [
   { href: "/for-non-doctors", label: "For Non-Doctors" },
 ];
 
-const mobileLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/for-doctors", label: "For Doctors" },
-  { href: "/for-non-doctors", label: "For Non-Doctors" },
-  { href: "/courses", label: "Courses" },
-  { href: "/workshops", label: "Workshops" },
-  { href: "/contact", label: "Contact" },
-];
-
 // Drops focus after a click so the CSS dropdown closes on client-side navigation.
 const blur = () => (document.activeElement as HTMLElement | null)?.blur();
 
@@ -56,8 +46,8 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-plum-900 shadow-lg">
-      <div className="container-x flex h-20 items-center justify-between gap-2 sm:gap-3">
-        <Link href="/" onClick={close} aria-label="Home" className="min-w-0 shrink">
+      <div className="container-x flex h-20 items-center justify-between gap-3">
+        <Link href="/" onClick={close} aria-label="Home" className="shrink-0">
           {logo}
         </Link>
 
@@ -135,93 +125,95 @@ export function Header({
           <a
             href={phoneHref}
             aria-label="Call us"
-            className="grid size-9 place-items-center rounded-full bg-white text-plum-900 shadow-sm transition hover:scale-105 hover:bg-plum-50 sm:size-10"
+            className="grid size-10 place-items-center rounded-full bg-white text-plum-900 shadow-sm transition hover:scale-105 hover:bg-plum-50"
           >
-            <PhoneIcon className="size-4 sm:size-5" />
+            <PhoneIcon className="size-5" />
           </a>
           <button
             type="button"
             suppressHydrationWarning
-            className="grid size-9 place-items-center rounded-lg border border-white/40 text-white transition hover:bg-white/10 sm:size-10 lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-white/40 text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label="Toggle menu"
-            onClick={() => setOpen((prev) => !prev)}
+            onClick={() => setOpen(!open)}
           >
-            <span aria-hidden className="text-lg transition-transform duration-200">{open ? "✕" : "☰"}</span>
+            <span aria-hidden className="text-xl">{open ? "✕" : "☰"}</span>
           </button>
         </div>
       </div>
 
-      {/* Animated Mobile & Tablet Navigation Drawer */}
       <div
-        aria-hidden={!open}
-        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden ${
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
-        <div className="min-h-0">
+        <div className="overflow-hidden">
           <nav
             id="mobile-menu"
             aria-label="Mobile"
+            aria-hidden={!open}
             className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-plum-100 bg-white px-4 py-4 shadow-xl"
           >
-            <ul className="space-y-1">
-              {mobileLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <li key={link.href}>
+            {[
+              ...primaryLinks,
+              { href: "/courses", label: "Courses" },
+              { href: "/workshops", label: "Workshops" },
+              { href: "/contact", label: "Contact" },
+            ].map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={close}
+                  tabIndex={open ? 0 : -1}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center justify-between border-b border-plum-100 py-3 font-semibold transition-colors ${
+                    active
+                      ? "rounded-r-lg border-l-4 border-l-plum-700 bg-plum-50 px-3 text-plum-800"
+                      : "px-1 text-plum-900 hover:text-plum-700"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {active && (
+                    <span aria-hidden className="size-2 rounded-full bg-gold-500" />
+                  )}
+                </Link>
+              );
+            })}
+            {menu.map((group) => (
+              <div key={group.label} className="mt-4">
+                <Link
+                  href={group.href}
+                  onClick={close}
+                  tabIndex={open ? 0 : -1}
+                  className="text-xs font-bold uppercase tracking-widest text-plum-700"
+                >
+                  {group.label}
+                </Link>
+                {group.items.map((course) => {
+                  const courseHref = `/courses/${course.slug}`;
+                  const activeCourse = pathname === courseHref;
+                  return (
                     <Link
-                      href={link.href}
+                      key={course.slug}
+                      href={courseHref}
                       onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
-                        active
-                          ? "bg-plum-900 text-white shadow-xs"
-                          : "text-plum-900 hover:bg-plum-50"
+                      tabIndex={open ? 0 : -1}
+                      aria-current={activeCourse ? "page" : undefined}
+                      className={`mt-1 block rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                        activeCourse
+                          ? "bg-plum-100/80 font-semibold text-plum-900"
+                          : "text-slate-800 hover:bg-plum-50"
                       }`}
                     >
-                      <span>{link.label}</span>
-                      {active && <span aria-hidden className="size-2 rounded-full bg-gold-400" />}
+                      <strong className="text-plum-900">{course.code}</strong> — {course.name}
                     </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-4 space-y-4 border-t border-plum-100 pt-4">
-              {menu.map((group) => (
-                <div key={group.label}>
-                  <Link
-                    href={group.href}
-                    onClick={close}
-                    className="px-2 text-[11px] font-bold uppercase tracking-widest text-plum-700"
-                  >
-                    {group.label}
-                  </Link>
-                  <div className="mt-1 space-y-0.5">
-                    {group.items.map((course) => {
-                      const courseActive = pathname === `/courses/${course.slug}`;
-                      return (
-                        <Link
-                          key={course.slug}
-                          href={`/courses/${course.slug}`}
-                          onClick={close}
-                          aria-current={courseActive ? "page" : undefined}
-                          className={`block rounded-lg px-3 py-2 text-sm transition ${
-                            courseActive
-                              ? "bg-plum-100 font-semibold text-plum-900"
-                              : "text-slate-700 hover:bg-plum-50"
-                          }`}
-                        >
-                          <strong className="text-plum-900">{course.code}</strong> — {course.name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
         </div>
       </div>

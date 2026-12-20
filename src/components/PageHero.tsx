@@ -25,8 +25,8 @@ export function PageHero({
     <section
       className={`relative flex items-center overflow-hidden bg-plum-900 text-white ${
         tall
-          ? "min-h-[26rem] py-12 sm:min-h-[28rem] sm:py-14 lg:min-h-[calc(100svh-10.25rem)] lg:max-h-[44rem] lg:py-16"
-          : "min-h-[26rem] py-14 sm:min-h-[30rem] sm:py-16 lg:min-h-[calc(100svh-8rem)] lg:max-h-[42rem]"
+          ? "min-h-[28rem] py-14 lg:min-h-[calc(100svh-10.25rem)] lg:max-h-[44rem] lg:py-16"
+          : "py-14 sm:py-20"
       }`}
     >
       <Image

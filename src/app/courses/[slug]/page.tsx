@@ -295,25 +295,19 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             </a>
           </div>
 
-          {/* Mobile stacked curriculum cards */}
           <div className="mt-8 space-y-4 md:hidden">
             {course.modules.map((mod, idx) => (
-              <div
-                key={mod.title}
-                className="overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card"
-              >
-                <div className="bg-plum-900 px-5 py-3.5 text-white">
-                  <span className="inline-block rounded-full bg-gold-400/20 px-2.5 py-0.5 text-[11px] font-bold text-gold-300">
+              <div key={mod.title} className="overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card">
+                <div className="border-b border-plum-100 bg-plum-900 bg-pattern-plum px-5 py-3.5 text-white">
+                  <span className="inline-block rounded-full bg-gold-300/20 px-2.5 py-0.5 text-[11px] font-bold text-gold-300">
                     Module 0{idx + 1}
                   </span>
-                  <h3 className="mt-1.5 font-display text-base font-bold leading-snug">{mod.title}</h3>
+                  <h3 className="mt-1.5 font-display text-base font-bold">{mod.title}</h3>
                 </div>
                 <div className="space-y-4 p-5 text-sm">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-plum-600">
-                      Core Theory Topics
-                    </p>
-                    <ul className="mt-2 space-y-1.5 text-slate-700">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-plum-600">Core Theory Topics</p>
+                    <ul className="mt-2 space-y-1.5 text-slate-600">
                       {mod.topics.map((topic) => (
                         <li key={topic} className="flex items-start gap-2">
                           <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-plum-600" />
@@ -322,20 +316,17 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-xl border border-gold-300/70 bg-gold-200/45 p-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-plum-800">
+                  <div className="rounded-xl border border-gold-300/70 bg-gold-200/50 px-3.5 py-3 text-xs font-semibold leading-relaxed text-plum-900">
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-plum-700">
                       Hands-On / Practical Focus
-                    </p>
-                    <p className="mt-1 text-xs font-semibold leading-relaxed text-plum-900">
-                      {mod.practical}
-                    </p>
+                    </span>
+                    {mod.practical}
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Tablet & Desktop full curriculum table */}
           <div className="mt-8 hidden overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card md:block">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[44rem] text-left text-sm">
@@ -426,8 +417,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             </p>
           </div>
 
-          {/* Mobile stacked comparison cards */}
-          <div className="mt-8 space-y-3.5 md:hidden">
+          <div className="mt-8 space-y-3 md:hidden">
             {courses.map((item) => {
               const isCurrent = item.slug === course.slug;
               const cat = categories.find((c) => c.id === item.category)!;
@@ -442,15 +432,13 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-display text-base font-bold text-plum-900">{item.code}</span>
-                        {isCurrent && (
-                          <span className="rounded-full bg-plum-700 px-2 py-0.5 text-[10px] font-semibold text-white">
-                            Viewing
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-600">{item.name}</p>
+                      <span className="font-display text-base font-bold text-plum-900">{item.code}</span>
+                      {isCurrent && (
+                        <span className="ml-2 rounded-full bg-plum-700 px-2 py-0.5 text-[10px] font-semibold text-white">
+                          Viewing
+                        </span>
+                      )}
+                      <p className="mt-0.5 text-xs font-medium text-slate-600">{item.name}</p>
                     </div>
                     {isCurrent ? (
                       <a href="#fees" className="shrink-0 text-xs font-bold text-plum-800 underline">
@@ -464,16 +452,16 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                   </div>
                   <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-plum-200/60 pt-3 text-xs">
                     <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Track</dt>
-                      <dd className="mt-0.5 font-semibold text-slate-800">{cat.label}</dd>
+                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Track</dt>
+                      <dd className="mt-0.5 font-medium text-slate-800">{cat.label}</dd>
                     </div>
                     <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Award</dt>
-                      <dd className="mt-0.5 font-semibold text-slate-800">{item.award}</dd>
+                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Credential</dt>
+                      <dd className="mt-0.5 font-medium text-slate-800">{item.award}</dd>
                     </div>
                     <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Modules</dt>
-                      <dd className="mt-0.5 font-semibold text-slate-800">{item.modules.length}</dd>
+                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Modules</dt>
+                      <dd className="mt-0.5 font-medium text-slate-800">{item.modules.length} Modules</dd>
                     </div>
                   </dl>
                 </div>
@@ -481,7 +469,6 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             })}
           </div>
 
-          {/* Tablet & Desktop comparison table */}
           <div className="mt-8 hidden overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card md:block">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[46rem] text-left text-sm">

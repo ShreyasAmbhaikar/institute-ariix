@@ -17,25 +17,25 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frame = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(frame);
-    }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 60) {
-      const frame = requestAnimationFrame(() => setVisible(true));
+    const show = () => setVisible(true);
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      el.getBoundingClientRect().top < window.innerHeight + 40
+    ) {
+      const frame = requestAnimationFrame(show);
       return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          show();
           observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
+      { threshold: 0, rootMargin: "0px 0px 40px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -46,7 +46,7 @@ export function Reveal({
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       } ${className}`}
     >
       {children}

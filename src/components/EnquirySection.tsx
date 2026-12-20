@@ -44,7 +44,7 @@ export function EnquirySection({
               </ul>
             </div>
 
-            <div className="relative mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6">
+            <div className="relative mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:flex-wrap">
               <a href={site.phoneHref} className="btn btn-gold !py-2.5 text-xs font-bold">
                 <PhoneIcon className="size-4" /> {site.phone}
               </a>

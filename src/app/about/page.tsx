@@ -51,6 +51,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        tall
         title={`About ${site.legalName}`}
         intro="Discover our overview, founder, mission and medical faculty at our Anand Nagar, Sinhgad Road, Pune campus."
         trail={[{ name: "About Us", path: "/about" }]}
