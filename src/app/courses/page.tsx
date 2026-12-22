@@ -54,7 +54,7 @@ export default function CoursesPage() {
             </div>
             <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {coursesIn(category.id).map((course, idx) => (
-                <Reveal key={course.slug} delay={idx * 70}>
+                <Reveal key={course.slug} delay={idx * 70} className="h-full">
                   <CourseCard course={course} />
                 </Reveal>
               ))}

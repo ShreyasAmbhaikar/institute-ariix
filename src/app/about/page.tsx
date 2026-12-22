@@ -233,16 +233,33 @@ export default function AboutPage() {
             {teamMembers.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 70}>
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card transition duration-200 hover:-translate-y-0.5 sm:flex-row">
-                  <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-8 text-center text-white sm:w-44">
-                    <span className="grid size-20 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-2xl font-extrabold text-gold-300">
-                      {member.initials}
-                    </span>
-                    {member.qualification && (
-                      <span className="mt-3 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-plum-100">
-                        {member.qualification}
+                  {member.photo ? (
+                    <div className="relative aspect-[4/5] shrink-0 bg-plum-100 sm:aspect-auto sm:w-44">
+                      <Image
+                        src={member.photo}
+                        alt={`${member.name}${member.qualification ? ` (${member.qualification})` : ""} – ${member.titleLine}`}
+                        fill
+                        sizes="(min-width: 640px) 176px, 95vw"
+                        className="object-cover object-top"
+                      />
+                      {member.qualification && (
+                        <span className="absolute bottom-3 left-3 rounded-full bg-plum-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-gold-200 backdrop-blur-xs">
+                          {member.qualification}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-8 text-center text-white sm:w-44">
+                      <span className="grid size-20 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-2xl font-extrabold text-gold-300">
+                        {member.initials}
                       </span>
-                    )}
-                  </div>
+                      {member.qualification && (
+                        <span className="mt-3 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-plum-100">
+                          {member.qualification}
+                        </span>
+                      )}
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
                     <p className="text-xs font-semibold text-plum-600">{member.role}</p>
                     <h3 className="mt-1 text-xl font-bold text-slate-900">{member.name}</h3>

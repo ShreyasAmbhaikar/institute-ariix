@@ -31,6 +31,7 @@ export const teamMembers: FacultyMember[] = [
     qualification: "MBBS, DDV",
     role: "Faculty Mentor",
     titleLine: "Dermatologist",
+    photo: "/images/dr-nilima-chavan.webp",
     bio: "Respected dermatologist and skin specialist in Pune focused on evidence-based dermatology, scalp health and non-surgical aesthetics. Brings diagnostic clarity and thoughtful clinical mentorship to learners across Anand Nagar, Sinhgad Road and Pune.",
   },
   {

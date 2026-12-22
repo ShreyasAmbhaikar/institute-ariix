@@ -422,12 +422,13 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           </div>
 
           <div className="mt-8 space-y-3 md:hidden">
-            {courses.map((item) => {
+            {courses.map((item, idx) => {
               const isCurrent = item.slug === course.slug;
               const cat = categories.find((c) => c.id === item.category)!;
               return (
-                <div
+                <Reveal
                   key={item.slug}
+                  delay={Math.min(idx * 50, 250)}
                   className={`rounded-2xl border p-4 shadow-xs ${
                     isCurrent
                       ? "border-plum-400 bg-plum-100/85"
@@ -468,12 +469,15 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                       <dd className="mt-0.5 font-medium text-slate-800">{item.modules.length} Modules</dd>
                     </div>
                   </dl>
-                </div>
+                </Reveal>
               );
             })}
           </div>
 
-          <div className="mt-8 hidden overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card md:block">
+          <Reveal
+            delay={90}
+            className="mt-8 hidden overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card md:block"
+          >
             <div className="overflow-x-auto">
               <table className="w-full min-w-[46rem] text-left text-sm">
                 <thead className="bg-plum-900 bg-pattern-plum text-xs uppercase tracking-wider text-white">
@@ -523,7 +527,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 </tbody>
               </table>
             </div>
-          </div>
+          </Reveal>
         </Reveal>
       </section>
 
@@ -607,14 +611,31 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             {teamMembers.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 65}>
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row">
-                  <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-7 text-center text-white sm:w-40">
-                    <span className="grid size-16 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-xl font-extrabold text-gold-300">
-                      {member.initials}
-                    </span>
-                    {member.qualification && (
-                      <span className="mt-2.5 text-[11px] font-semibold text-plum-100">{member.qualification}</span>
-                    )}
-                  </div>
+                  {member.photo ? (
+                    <div className="relative aspect-[4/5] shrink-0 bg-plum-100 sm:aspect-auto sm:w-40">
+                      <Image
+                        src={member.photo}
+                        alt={`${member.name}${member.qualification ? ` (${member.qualification})` : ""} – ${member.titleLine}`}
+                        fill
+                        sizes="(min-width: 640px) 160px, 95vw"
+                        className="object-cover object-top"
+                      />
+                      {member.qualification && (
+                        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-plum-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-gold-200 backdrop-blur-xs">
+                          {member.qualification}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-7 text-center text-white sm:w-40">
+                      <span className="grid size-16 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-xl font-extrabold text-gold-300">
+                        {member.initials}
+                      </span>
+                      {member.qualification && (
+                        <span className="mt-2.5 text-[11px] font-semibold text-plum-100">{member.qualification}</span>
+                      )}
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
                     <p className="text-xs font-semibold text-plum-600">{member.role}</p>
                     <h3 className="mt-1 text-lg font-bold text-slate-900">{member.name}</h3>

@@ -12,14 +12,14 @@ export function EnquirySection({
   defaultCourse?: string;
 }) {
   return (
-    <section id="enquiry" className="overflow-x-hidden bg-plum-100/55 py-14 sm:py-18 lg:py-22">
+    <section id="enquiry" className="relative z-20 overflow-x-clip bg-plum-100/55 py-14 sm:py-18 lg:py-22">
       <div className="container-x">
         <Reveal>
-          <div className="grid w-full min-w-0 overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-2xl lg:grid-cols-[0.95fr_1.15fr]">
+          <div className="grid w-full min-w-0 rounded-2xl border border-plum-200/80 bg-white shadow-2xl lg:grid-cols-[0.95fr_1.15fr]">
             {/* Rich plum editorial left column */}
             <Reveal
               delay={60}
-              className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-6 text-white sm:p-10 lg:p-12"
+              className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-t-2xl bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-6 text-white sm:p-10 lg:rounded-l-2xl lg:rounded-tr-none lg:p-12"
             >
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-gold-400/15 blur-2xl" />
             <span aria-hidden className="pointer-events-none absolute -bottom-20 -left-12 size-64 rounded-full bg-plum-500/30 blur-2xl" />
@@ -65,7 +65,7 @@ export function EnquirySection({
             </Reveal>
 
             {/* Crisp white admissions form right column */}
-            <Reveal delay={140} className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12">
+            <Reveal delay={140} className="relative flex min-w-0 flex-col justify-center rounded-b-2xl bg-white p-6 sm:p-10 lg:rounded-r-2xl lg:rounded-bl-none lg:p-12">
               <p className="text-xs font-semibold tracking-wide text-plum-600">
                 Quick WhatsApp Enquiry
               </p>

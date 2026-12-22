@@ -15,6 +15,7 @@ export function EnquiryForm({
 }) {
   const [selected, setSelected] = useState(defaultCourse);
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const [courseError, setCourseError] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -94,6 +95,12 @@ export function EnquiryForm({
           aria-haspopup="listbox"
           aria-expanded={open}
           onClick={() => {
+            if (!open && dropdownRef.current) {
+              const rect = dropdownRef.current.getBoundingClientRect();
+              const spaceBelow = window.innerHeight - rect.bottom;
+              const spaceAbove = rect.top - 96; // leave clearance for sticky header
+              setOpenUp(spaceBelow < 260 && spaceAbove > spaceBelow);
+            }
             setOpen((prev) => !prev);
             setCourseError(false);
           }}
@@ -116,7 +123,9 @@ export function EnquiryForm({
           <div
             role="listbox"
             aria-label="Select course"
-            className="absolute left-0 right-0 z-50 mt-2 max-h-72 overflow-y-auto rounded-xl border border-plum-200 bg-white p-1.5 shadow-2xl"
+            className={`absolute left-0 right-0 z-30 max-h-60 overflow-y-auto rounded-xl border border-plum-200 bg-white p-1.5 shadow-2xl sm:min-w-[20rem] ${
+              openUp ? "bottom-full mb-2" : "top-full mt-2"
+            }`}
           >
             {menu.map((group) => (
               <div key={group.label} className="mb-1 last:mb-0">

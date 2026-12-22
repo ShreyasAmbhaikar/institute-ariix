@@ -20,6 +20,20 @@ import { site } from "@/lib/site";
 
 const whyIcons = [DoctorIcon, TrichologyIcon, InjectablesIcon, CertificateIcon, CosmetologyIcon];
 
+export type TrackComparison = {
+  title: string;
+  subtitle: string;
+  columns: [string, string];
+  rows: { label: string; left: string; right: string }[];
+};
+
+export type TrackEssentials = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: string[];
+};
+
 export function TrackPage({
   categoryId,
   heroTitle,
@@ -27,6 +41,9 @@ export function TrackPage({
   whyPoints,
   careerNote,
   extraFaqs,
+  collageImages,
+  comparison,
+  essentials,
 }: {
   categoryId: CategoryId;
   heroTitle: string;
@@ -34,6 +51,9 @@ export function TrackPage({
   whyPoints: string[];
   careerNote: string;
   extraFaqs: { q: string; a: string }[];
+  collageImages?: [{ src: string; alt: string }, { src: string; alt: string }];
+  comparison?: TrackComparison;
+  essentials?: TrackEssentials;
 }) {
   const category = categories.find((c) => c.id === categoryId)!;
   const trackCourses = coursesIn(categoryId);
@@ -41,6 +61,11 @@ export function TrackPage({
     .filter((c) => c.id !== categoryId)
     .flatMap((c) => coursesIn(c.id))
     .slice(0, 3);
+
+  const [collageLeft, collageRight] = collageImages ?? [
+    { src: "/images/institute-training.jpg", alt: "Live clinical workshop demonstration" },
+    { src: "/images/campus-interior.jpg", alt: "AIAMS Pune training suite" },
+  ];
 
   return (
     <>
@@ -67,7 +92,7 @@ export function TrackPage({
         </div>
       </PageHero>
 
-      {/* 1. Editorial Track Overview — White + Visual Collage */}
+      {/* 1. Editorial Track Overview — White + Track-Specific Visual Collage */}
       <section className="bg-white py-16 lg:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.06fr_0.94fr]">
           <Reveal>
@@ -137,8 +162,8 @@ export function TrackPage({
             <div className="overflow-hidden rounded-2xl bg-plum-900 shadow-lg">
               <div className="relative aspect-4/3">
                 <Image
-                  src="/images/institute-training.jpg"
-                  alt="Live clinical workshop demonstration"
+                  src={collageLeft.src}
+                  alt={collageLeft.alt}
                   fill
                   sizes="(min-width: 1024px) 22vw, 48vw"
                   className="object-cover"
@@ -148,8 +173,8 @@ export function TrackPage({
             <div className="overflow-hidden rounded-2xl bg-plum-900 shadow-lg">
               <div className="relative aspect-4/3">
                 <Image
-                  src="/images/campus-interior.jpg"
-                  alt="AIAMS Pune training suite"
+                  src={collageRight.src}
+                  alt={collageRight.alt}
                   fill
                   sizes="(min-width: 1024px) 22vw, 48vw"
                   className="object-cover"
@@ -160,7 +185,7 @@ export function TrackPage({
         </div>
       </section>
 
-      {/* 2. Programs & Curriculum Modules — Soft Lavender Band (shown right after overview) */}
+      {/* 2. Programs & Curriculum Modules — Soft Lavender Band */}
       <section id="programs" className="border-y border-plum-200/70 bg-plum-50 py-16 lg:py-20">
         <div className="container-x">
           <Reveal className="max-w-2xl">
@@ -241,6 +266,114 @@ export function TrackPage({
         </div>
       </section>
 
+      {/* Optional Side-by-Side Comparison + Training Essentials — Crisp White */}
+      {(comparison || essentials) && (
+        <section className="bg-white py-16 lg:py-20">
+          <div className="container-x space-y-12">
+            {comparison && (
+              <Reveal>
+                <div className="max-w-2xl">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-plum-600">
+                    <span aria-hidden className="h-0.5 w-6 bg-gold-500" />
+                    Quick Comparison
+                  </p>
+                  <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">{comparison.title}</h2>
+                  <p className="mt-2 text-sm text-slate-600">{comparison.subtitle}</p>
+                </div>
+
+                {/* Mobile Stacked Comparison Cards */}
+                <div className="mt-8 space-y-3 md:hidden">
+                  {comparison.rows.map((row, idx) => (
+                    <Reveal
+                      key={row.label}
+                      delay={Math.min(idx * 50, 250)}
+                      className="overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-xs"
+                    >
+                      <p className="bg-plum-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-300">
+                        {row.label}
+                      </p>
+                      <dl className="divide-y divide-plum-100 text-sm">
+                        <div className="p-4">
+                          <dt className="text-[11px] font-bold uppercase tracking-wide text-plum-700">
+                            {comparison.columns[0]}
+                          </dt>
+                          <dd className="mt-1 leading-relaxed text-slate-700">{row.left}</dd>
+                        </div>
+                        <div className="bg-plum-50/50 p-4">
+                          <dt className="text-[11px] font-bold uppercase tracking-wide text-plum-700">
+                            {comparison.columns[1]}
+                          </dt>
+                          <dd className="mt-1 leading-relaxed text-slate-700">{row.right}</dd>
+                        </div>
+                      </dl>
+                    </Reveal>
+                  ))}
+                </div>
+
+                {/* Desktop Side-by-Side Table */}
+                <Reveal
+                  delay={100}
+                  className="mt-8 hidden overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card md:block"
+                >
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-plum-900 bg-pattern-plum text-xs uppercase tracking-wider text-white">
+                      <tr>
+                        <th className="w-[24%] px-6 py-4 font-semibold">Feature</th>
+                        <th className="w-[38%] px-6 py-4 font-semibold text-gold-300">{comparison.columns[0]}</th>
+                        <th className="w-[38%] px-6 py-4 font-semibold text-gold-300">{comparison.columns[1]}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-plum-100">
+                      {comparison.rows.map((row) => (
+                        <tr key={row.label} className="align-top transition-colors hover:bg-plum-50/70">
+                          <th scope="row" className="px-6 py-4 font-bold text-plum-900">
+                            {row.label}
+                          </th>
+                          <td className="px-6 py-4 leading-relaxed text-slate-700">{row.left}</td>
+                          <td className="px-6 py-4 leading-relaxed text-slate-700">{row.right}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </Reveal>
+              </Reveal>
+            )}
+
+            {essentials && (
+              <Reveal delay={80}>
+                <div className="overflow-hidden rounded-2xl border border-gold-300/70 bg-gold-200/40 p-6 sm:p-8 lg:p-10">
+                  <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+                    <div>
+                      <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-plum-700">
+                        <span aria-hidden className="h-0.5 w-6 bg-plum-700" />
+                        {essentials.eyebrow}
+                      </p>
+                      <h3 className="mt-2 text-2xl font-bold text-plum-900">{essentials.title}</h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-plum-900/85">{essentials.description}</p>
+                    </div>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {essentials.items.map((item, idx) => (
+                        <li key={item}>
+                          <Reveal
+                            delay={Math.min(idx * 50, 250)}
+                            className="flex h-full items-start gap-3 rounded-xl border border-gold-300/70 bg-white/90 p-4 shadow-xs transition duration-200 hover:-translate-y-0.5"
+                          >
+                            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-plum-900 font-display text-[11px] font-bold text-gold-300">
+                              0{idx + 1}
+                            </span>
+                            <span className="text-sm font-medium leading-snug text-slate-800">{item}</span>
+                          </Reveal>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* 3. Why This Track — Rich Dark Plum Showcase Band */}
       <section className="bg-plum-900 bg-pattern-plum py-16 text-white lg:py-20">
         <div className="container-x">
@@ -278,7 +411,7 @@ export function TrackPage({
         </div>
       </section>
 
-      {/* 4. FAQs — Warm Champagne-Gold Band (answers objections right before Enquiry) */}
+      {/* 4. FAQs — Warm Champagne-Gold Band */}
       <section className="border-t border-gold-300/60 bg-gold-200/35 py-16 lg:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
           <Reveal>
@@ -320,7 +453,7 @@ export function TrackPage({
           </Reveal>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {otherCourses.map((course, idx) => (
-              <Reveal key={course.slug} delay={idx * 70}>
+              <Reveal key={course.slug} delay={idx * 70} className="h-full">
                 <CourseCard course={course} />
               </Reveal>
             ))}

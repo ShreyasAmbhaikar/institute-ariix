@@ -4,7 +4,7 @@ import { CourseArt } from "./CourseArt";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-plum-200/75 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-plum-400">
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-plum-200/75 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-plum-400">
       <CourseArt course={course} className="aspect-4/3" />
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold text-plum-600">

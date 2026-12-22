@@ -307,7 +307,7 @@ export const courses: Course[] = [
     audience: "Registered doctors (MBBS, BDS, BAMS, BHMS, BUMS) building a comprehensive practice in clinical cosmetology and non-surgical aesthetics.",
     eligibility:
       "Registered medical and dental practitioners (MBBS, BDS, BAMS, BHMS, BUMS). Share your council registration details during admissions counselling.",
-    image: "/images/institute-training.jpg",
+    image: "/courses/pgdcc.jpg",
     modules: [
       {
         title: "Basics of Clinical Cosmetology & Skin Science",
