@@ -298,45 +298,46 @@ export default function Home() {
       />
       <section aria-label="Course categories" className="grid md:grid-cols-3">
         {categories.map((category, i) => (
-          <Link
-            key={category.id}
-            href={category.href}
-            className="group relative flex min-h-72 flex-col justify-end overflow-hidden border-b border-white/15 p-8 text-white md:border-b-0 md:border-r md:last:border-r-0"
-          >
-            <Image
-              src={category.image}
-              alt={category.label}
-              fill
-              sizes="(min-width: 768px) 33vw, 100vw"
-              className="object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div
-              aria-hidden
-              className={`absolute inset-0 ${
-                [
-                  "bg-linear-to-t from-plum-900 via-plum-800/85 to-plum-700/60",
-                  "bg-linear-to-t from-plum-900 via-plum-900/85 to-plum-800/60",
-                  "bg-linear-to-t from-plum-900 via-plum-800/85 to-plum-600/60",
-                ][i]
-              }`}
-            />
-            <span aria-hidden className="absolute right-6 top-4 font-display text-7xl font-bold text-white/12 transition group-hover:text-white/20">
-              0{i + 1}
-            </span>
-            <div className="relative">
-              <h3 className="text-2xl font-bold text-white">{category.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-plum-50/90">{category.blurb}</p>
-              <p className="mt-4 text-sm font-semibold text-gold-300">
-                {coursesIn(category.id).map((c) => c.code).join(" · ")} →
-              </p>
-            </div>
-          </Link>
+          <Reveal key={category.id} delay={i * 90} className="flex">
+            <Link
+              href={category.href}
+              className="group relative flex min-h-72 w-full flex-col justify-end overflow-hidden border-b border-white/15 p-8 text-white md:border-b-0 md:border-r md:last:border-r-0"
+            >
+              <Image
+                src={category.image}
+                alt={category.label}
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden
+                className={`absolute inset-0 ${
+                  [
+                    "bg-linear-to-t from-plum-900 via-plum-800/85 to-plum-700/60",
+                    "bg-linear-to-t from-plum-900 via-plum-900/85 to-plum-800/60",
+                    "bg-linear-to-t from-plum-900 via-plum-800/85 to-plum-600/60",
+                  ][i]
+                }`}
+              />
+              <span aria-hidden className="absolute right-6 top-4 font-display text-7xl font-bold text-white/12 transition group-hover:text-white/20">
+                0{i + 1}
+              </span>
+              <div className="relative">
+                <h3 className="text-2xl font-bold text-white">{category.label}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-plum-50/90">{category.blurb}</p>
+                <p className="mt-4 text-sm font-semibold text-gold-300">
+                  {coursesIn(category.id).map((c) => c.code).join(" · ")} →
+                </p>
+              </div>
+            </Link>
+          </Reveal>
         ))}
       </section>
 
       {/* Our Flagship Programs */}
       <section className="container-x py-16 lg:py-20">
-        <div className="text-center">
+        <Reveal className="text-center">
           <p className="text-xs font-semibold tracking-wide text-plum-600">
             Certified Programs in Pune
           </p>
@@ -344,7 +345,7 @@ export default function Home() {
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
             Explore dedicated course details, syllabus modules, eligibility and career scope for each program.
           </p>
-        </div>
+        </Reveal>
         <div className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-12">
           {courses.map((course, idx) => (
             <Reveal
@@ -377,47 +378,50 @@ export default function Home() {
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
             {practicalGallery.map((item, idx) => (
-              <figure
+              <Reveal
                 key={item.title}
-                className={`group relative overflow-hidden rounded-2xl border border-white/15 bg-plum-900 shadow-xl ${
+                delay={idx * 75}
+                className={
                   idx === 0
                     ? "md:col-span-2 lg:col-span-2 lg:row-span-2"
                     : idx === 3
                       ? "md:col-span-2 lg:col-span-2"
                       : ""
-                }`}
+                }
               >
-                <div
-                  className={`relative w-full overflow-hidden ${
-                    idx === 0
-                      ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[26rem]"
-                      : idx === 3
-                        ? "aspect-[16/7]"
-                        : "aspect-4/3"
-                  }`}
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    fill
-                    sizes={idx === 0 ? "(min-width: 1024px) 48vw, 95vw" : "(min-width: 1024px) 24vw, 48vw"}
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
+                <figure className="group relative h-full overflow-hidden rounded-2xl border border-white/15 bg-plum-900 shadow-xl">
                   <div
-                    aria-hidden
-                    className="absolute inset-0 bg-linear-to-t from-plum-900/90 via-plum-900/20 to-transparent"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full border border-gold-300/50 bg-plum-900/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-gold-300 backdrop-blur-xs">
-                    {item.tag}
-                  </span>
-                  <figcaption className="absolute inset-x-5 bottom-5">
-                    <p className={`font-display font-bold text-white ${idx === 0 ? "text-xl sm:text-2xl" : "text-base"}`}>
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-xs text-plum-100/90 sm:text-sm">{item.caption}</p>
-                  </figcaption>
-                </div>
-              </figure>
+                    className={`relative w-full overflow-hidden ${
+                      idx === 0
+                        ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[26rem]"
+                        : idx === 3
+                          ? "aspect-[16/7]"
+                          : "aspect-4/3"
+                    }`}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.title}
+                      fill
+                      sizes={idx === 0 ? "(min-width: 1024px) 48vw, 95vw" : "(min-width: 1024px) 24vw, 48vw"}
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-linear-to-t from-plum-900/90 via-plum-900/20 to-transparent"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full border border-gold-300/50 bg-plum-900/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-gold-300 backdrop-blur-xs">
+                      {item.tag}
+                    </span>
+                    <figcaption className="absolute inset-x-5 bottom-5">
+                      <p className={`font-display font-bold text-white ${idx === 0 ? "text-xl sm:text-2xl" : "text-base"}`}>
+                        {item.title}
+                      </p>
+                      <p className="mt-1 text-xs text-plum-100/90 sm:text-sm">{item.caption}</p>
+                    </figcaption>
+                  </div>
+                </figure>
+              </Reveal>
             ))}
           </div>
         </Reveal>
@@ -440,15 +444,17 @@ export default function Home() {
             />
             <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
               {steps.map(({ title, text, Icon }, i) => (
-                <li key={title} className="flex flex-col items-center text-center">
-                  <div className="relative grid size-18 place-items-center rounded-full bg-linear-to-br from-plum-900 via-plum-700 to-plum-600 text-gold-300 shadow-card ring-8 ring-plum-50">
-                    <Icon className="size-7" />
-                    <span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-gold-metallic font-display text-[11px] font-extrabold text-plum-900 shadow-xs">
-                      {i + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-lg font-bold text-slate-900">{title}</h3>
-                  <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-slate-600">{text}</p>
+                <li key={title}>
+                  <Reveal delay={i * 80} className="flex flex-col items-center text-center">
+                    <div className="relative grid size-18 place-items-center rounded-full bg-linear-to-br from-plum-900 via-plum-700 to-plum-600 text-gold-300 shadow-card ring-8 ring-plum-50">
+                      <Icon className="size-7" />
+                      <span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full bg-gold-metallic font-display text-[11px] font-extrabold text-plum-900 shadow-xs">
+                        {i + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 text-lg font-bold text-slate-900">{title}</h3>
+                    <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-slate-600">{text}</p>
+                  </Reveal>
                 </li>
               ))}
             </ol>

@@ -1,10 +1,12 @@
 import { fullAddress, mapEmbed, mapLink, site } from "@/lib/site";
 import { ClockIcon, PhoneIcon, PinIcon } from "./Icons";
+import { Reveal } from "./Reveal";
 
 export function Location() {
   return (
     <div className="container-x py-16 lg:py-20">
-      <div className="grid overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card lg:grid-cols-[0.88fr_1.12fr]">
+      <Reveal>
+        <div className="grid overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card lg:grid-cols-[0.88fr_1.12fr]">
         <div className="flex flex-col justify-between bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-8 text-white sm:p-10">
           <div>
             <p className="text-xs font-semibold tracking-wide text-gold-300">Campus Location</p>
@@ -47,7 +49,8 @@ export function Location() {
           referrerPolicy="no-referrer-when-downgrade"
           className="h-88 w-full border-0 lg:h-full lg:min-h-[26rem]"
         />
-      </div>
+        </div>
+      </Reveal>
     </div>
   );
 }

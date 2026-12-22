@@ -182,8 +182,8 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-8 divide-y divide-plum-100 border-y border-plum-100">
-              {missionPillars.map(({ title, text, Icon }) => (
-                <div key={title} className="flex items-start gap-4 py-4">
+              {missionPillars.map(({ title, text, Icon }, idx) => (
+                <Reveal key={title} delay={idx * 55} className="flex items-start gap-4 py-4">
                   <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-plum-100 text-plum-700 ring-1 ring-plum-200/80">
                     <Icon className="size-5" />
                   </span>
@@ -191,7 +191,7 @@ export default function AboutPage() {
                     <h3 className="text-base font-bold text-slate-900">{title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

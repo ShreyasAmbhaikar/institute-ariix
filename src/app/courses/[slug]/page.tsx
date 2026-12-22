@@ -251,16 +251,17 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {course.whoItsFor.map((item, idx) => (
-              <div
+              <Reveal
                 key={item.title}
-                className="flex flex-col rounded-2xl border border-white/15 bg-white/8 p-6 backdrop-blur-xs transition duration-200 hover:-translate-y-1 hover:border-gold-300/50 hover:bg-white/12"
+                delay={idx * 70}
+                className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/8 p-6 backdrop-blur-xs transition duration-200 hover:-translate-y-1 hover:border-gold-300/50 hover:bg-white/12"
               >
                 <span className="inline-flex size-8 items-center justify-center rounded-lg bg-gold-400/20 font-display text-xs font-bold text-gold-300">
                   0{idx + 1}
                 </span>
                 <h3 className="mt-4 text-base font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-plum-100/85">{item.detail}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -385,16 +386,18 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-linear-to-r from-gold-400 via-plum-600 to-gold-400 lg:block"
             />
             <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {course.howItWorks.map((stage) => (
-                <li
-                  key={stage.step}
-                  className="flex flex-col items-center rounded-2xl border border-gold-300/60 bg-white p-6 text-center shadow-card transition duration-200 hover:-translate-y-1"
-                >
-                  <span className="grid size-14 place-items-center rounded-full bg-plum-900 font-display text-lg font-extrabold text-gold-300 shadow-md ring-4 ring-gold-200">
-                    {stage.step}
-                  </span>
-                  <h3 className="mt-5 text-base font-bold text-slate-900">{stage.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{stage.detail}</p>
+              {course.howItWorks.map((stage, idx) => (
+                <li key={stage.step}>
+                  <Reveal
+                    delay={idx * 75}
+                    className="flex h-full flex-col items-center rounded-2xl border border-gold-300/60 bg-white p-6 text-center shadow-card transition duration-200 hover:-translate-y-1"
+                  >
+                    <span className="grid size-14 place-items-center rounded-full bg-plum-900 font-display text-lg font-extrabold text-gold-300 shadow-md ring-4 ring-gold-200">
+                      {stage.step}
+                    </span>
+                    <h3 className="mt-5 text-base font-bold text-slate-900">{stage.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{stage.detail}</p>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -601,26 +604,25 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               </div>
             </article>
 
-            {teamMembers.map((member) => (
-              <article
-                key={member.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row"
-              >
-                <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-7 text-center text-white sm:w-40">
-                  <span className="grid size-16 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-xl font-extrabold text-gold-300">
-                    {member.initials}
-                  </span>
-                  {member.qualification && (
-                    <span className="mt-2.5 text-[11px] font-semibold text-plum-100">{member.qualification}</span>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
-                  <p className="text-xs font-semibold text-plum-600">{member.role}</p>
-                  <h3 className="mt-1 text-lg font-bold text-slate-900">{member.name}</h3>
-                  <p className="mt-0.5 text-xs font-semibold text-plum-800">{member.titleLine}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{member.bio}</p>
-                </div>
-              </article>
+            {teamMembers.map((member, idx) => (
+              <Reveal key={member.id} delay={idx * 65}>
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row">
+                  <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-7 text-center text-white sm:w-40">
+                    <span className="grid size-16 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-xl font-extrabold text-gold-300">
+                      {member.initials}
+                    </span>
+                    {member.qualification && (
+                      <span className="mt-2.5 text-[11px] font-semibold text-plum-100">{member.qualification}</span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                    <p className="text-xs font-semibold text-plum-600">{member.role}</p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-900">{member.name}</h3>
+                    <p className="mt-0.5 text-xs font-semibold text-plum-800">{member.titleLine}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">{member.bio}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Reveal>
@@ -635,16 +637,17 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           </h2>
           <div className={`mt-8 grid gap-6 ${course.outcomes.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
             {course.outcomes.map((outcome, i) => (
-              <div
+              <Reveal
                 key={outcome.title}
-                className="relative overflow-hidden rounded-2xl border border-gold-300/25 bg-white/8 p-6 backdrop-blur-xs transition duration-200 hover:-translate-y-1 hover:border-gold-300/55 hover:bg-white/12"
+                delay={i * 70}
+                className="relative h-full overflow-hidden rounded-2xl border border-gold-300/25 bg-white/8 p-6 backdrop-blur-xs transition duration-200 hover:-translate-y-1 hover:border-gold-300/55 hover:bg-white/12"
               >
                 <span className="inline-block rounded-full bg-gold-400/20 px-2.5 py-0.5 font-display text-[11px] font-bold text-gold-300">
                   Pathway 0{i + 1}
                 </span>
                 <h3 className="mt-3 text-base font-bold text-white">{outcome.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-plum-100/90">{outcome.detail}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </Reveal>
