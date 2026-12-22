@@ -3,10 +3,11 @@ import type { Course } from "@/lib/courses";
 
 const tones: Record<string, string> = {
   PGDMT: "from-plum-900 to-plum-600",
-  CHTT: "from-plum-800 to-plum-500",
-  CCIT: "from-plum-900 to-plum-600",
+  PGDCC: "from-plum-900 to-plum-700",
+  CCHT: "from-plum-800 to-plum-500",
+  CCI: "from-plum-900 to-plum-600",
   CMM: "from-plum-800 to-plum-600",
-  DCTT: "from-plum-900 to-plum-500",
+  DCT: "from-plum-900 to-plum-500",
 };
 
 const categoryLabels: Record<string, string> = {

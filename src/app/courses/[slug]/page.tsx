@@ -21,6 +21,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { categories, courses, getCourse } from "@/lib/courses";
+import { founder, teamMembers } from "@/lib/faculty";
 import { courseJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { fullAddress, mapLink, site, whatsappLink } from "@/lib/site";
 
@@ -64,7 +65,7 @@ const whyAiams = [
   },
   {
     title: "Practicing Clinician Faculty",
-    text: "Learn directly from Dr. Abhimanyu Jagtap (Cosmetologist) and Dr. Nilima Chavan (MBBS, DDV, Dermatologist).",
+    text: "Learn directly from Dr. Abhimanyu Jagtap (Aesthetic Physician & Trichologist), Dr. Nilima Chavan, Dr. Madhuri Jagtap, Dr. Amit Gupta and Dr. Swapna Athavale.",
     Icon: DoctorIcon,
   },
   {
@@ -79,7 +80,7 @@ const whyAiams = [
   },
   {
     title: "Ethics & Scope Clarity",
-    text: "Honest education clearly defining what doctors, clinical technicians and cosmetologists are authorised to practice.",
+    text: "Honest education clearly defining what doctors, clinic support teams and cosmetologists are authorised to practice.",
     Icon: ShieldCheckIcon,
   },
   {
@@ -581,45 +582,46 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            <article className="flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row">
-              <div className="relative aspect-[4/5] shrink-0 bg-plum-100 sm:aspect-auto sm:w-48">
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row lg:col-span-2">
+              <div className="relative aspect-[4/5] shrink-0 bg-plum-100 sm:aspect-auto sm:w-56">
                 <Image
-                  src="/images/dr-abhimanyu-jagtap.webp"
-                  alt="Dr. Abhimanyu Jagtap – Founder & Director, Cosmetologist"
+                  src={founder.photo!}
+                  alt={`${founder.name} – ${founder.role}, ${founder.titleLine}`}
                   fill
-                  sizes="(min-width: 640px) 200px, 95vw"
+                  sizes="(min-width: 640px) 224px, 95vw"
                   className="object-cover object-top"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
-                <p className="text-xs font-semibold text-plum-600">Founder &amp; Director</p>
-                <h3 className="mt-1 text-xl font-bold text-slate-900">Dr. Abhimanyu Jagtap</h3>
-                <p className="mt-0.5 text-sm font-medium text-plum-800">Cosmetologist</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Guides hands-on cosmetology, trichology and clinic readiness training with a focus on practical skill,
-                  patient safety and ethical scope of practice.
-                </p>
+              <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
+                <p className="text-xs font-semibold text-plum-600">{founder.role}</p>
+                <h3 className="mt-1 text-2xl font-bold text-slate-900">{founder.name}</h3>
+                <p className="mt-0.5 text-sm font-semibold text-plum-800">{founder.titleLine}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{founder.bio}</p>
               </div>
             </article>
 
-            <article className="flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row">
-              <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-8 text-center text-white sm:w-48">
-                <span className="grid size-20 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-2xl font-extrabold text-gold-300">
-                  NC
-                </span>
-                <span className="mt-3 text-xs font-semibold text-plum-100">MBBS, DDV</span>
-              </div>
-              <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
-                <p className="text-xs font-semibold text-plum-600">Faculty Mentor</p>
-                <h3 className="mt-1 text-xl font-bold text-slate-900">Dr. Nilima Chavan</h3>
-                <p className="mt-0.5 text-sm font-medium text-plum-800">Dermatologist (MBBS, DDV)</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Pune dermatologist focused on evidence-based skin health, scalp diagnostics and non-surgical
-                  aesthetic care with attentive student mentorship.
-                </p>
-              </div>
-            </article>
+            {teamMembers.map((member) => (
+              <article
+                key={member.id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row"
+              >
+                <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-7 text-center text-white sm:w-40">
+                  <span className="grid size-16 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-xl font-extrabold text-gold-300">
+                    {member.initials}
+                  </span>
+                  {member.qualification && (
+                    <span className="mt-2.5 text-[11px] font-semibold text-plum-100">{member.qualification}</span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                  <p className="text-xs font-semibold text-plum-600">{member.role}</p>
+                  <h3 className="mt-1 text-lg font-bold text-slate-900">{member.name}</h3>
+                  <p className="mt-0.5 text-xs font-semibold text-plum-800">{member.titleLine}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{member.bio}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </Reveal>
       </section>

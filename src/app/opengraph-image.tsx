@@ -27,7 +27,7 @@ export default function Image() {
           Cosmetology & Trichology Institute in Pune
         </div>
         <div style={{ display: "flex", fontSize: 30, marginTop: 38, color: "#F4E8F6" }}>
-          PGDMT · CHTT · CCIT · CMM · DCTT | {site.phone}
+          PGDMT · PGDCC · CCHT · CCI · CMM · DCT | {site.phone}
         </div>
       </div>
     ),

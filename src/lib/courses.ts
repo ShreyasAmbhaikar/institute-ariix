@@ -51,26 +51,26 @@ export const categories: CategoryMeta[] = [
     id: "doctors",
     label: "For Doctors",
     href: "/for-doctors",
-    headline: "Postgraduate Medical Trichology for Doctors",
-    blurb: "Clinical trichology education, digital trichoscopy and non-surgical hair restoration protocols for registered practitioners in Pune.",
-    eligibilitySummary: "MBBS, BDS, BAMS, BHMS & registered medical graduates",
+    headline: "Postgraduate Medical Trichology & Clinical Cosmetology for Doctors",
+    blurb: "PGDMT and PGDCC programs covering trichoscopy, non-surgical hair restoration, chemical peels, lasers, skin aesthetics and clinical practice in Pune.",
+    eligibilitySummary: "MBBS, BDS, BAMS, BHMS, BUMS & registered medical graduates",
     image: "/courses/pgdmt.jpg",
   },
   {
     id: "workshops",
     label: "Workshops",
     href: "/workshops",
-    headline: "Focused Clinical Technician Workshops",
-    blurb: "Intensive hands-on technician training to support hair transplant and aesthetic injectable doctor-led clinics.",
-    eligibilitySummary: "Clinic staff, nursing/paramedical learners & aspiring technicians",
+    headline: "Focused Hair Transplant & Injectables Workshops",
+    blurb: "Intensive hands-on certificate workshops in hair transplant workflows (CCHT) and aesthetic injectables assistance (CCI) in Pune.",
+    eligibilitySummary: "Clinic staff, nursing/paramedical learners & aspiring aesthetic professionals",
     image: "/courses/chtt.jpg",
   },
   {
     id: "non-doctors",
     label: "For Non-Doctors",
     href: "/for-non-doctors",
-    headline: "Career Programs in Cosmetology & PMU",
-    blurb: "Job-ready certificate and diploma courses in cosmetology, trichology support and semi-permanent makeup in Pune.",
+    headline: "Career Programs in Cosmetology, Trichology & PMU",
+    blurb: "Job-ready certificate and diploma courses in microblading & micropigmentation (CMM) and cosmetology & trichology (DCT) in Pune.",
     eligibilitySummary: "Beauticians, salon professionals, graduates & career starters",
     image: "/courses/cmm.jpg",
   },
@@ -87,7 +87,7 @@ export const courses: Course[] = [
     trainingMode: "Offline Classroom + Hands-On Clinic Sessions (Sinhgad Rd, Pune)",
     seoTitle: "PGDMT Course in Pune | PG Diploma in Medical Trichology for Doctors",
     seoDescription:
-      "Join the PGDMT Course in Pune (Anand Nagar, Sinhgad Rd) for MBBS, BDS, BAMS & BHMS doctors. Learn hair & scalp diagnosis, digital trichoscopy, PRP, GFC, mesotherapy & hair clinic setup.",
+      "Join the PGDMT Course in Pune (Anand Nagar, Sinhgad Rd) for MBBS, BDS, BAMS, BHMS & BUMS doctors. Learn hair & scalp diagnosis, digital trichoscopy, PRP, GFC, mesotherapy & hair clinic setup.",
     seoKeywords: [
       "PGDMT course in Pune",
       "PG diploma in medical trichology Pune",
@@ -119,7 +119,7 @@ export const courses: Course[] = [
         detail: "Diversify clinical practice safely into aesthetic trichology consultation and approved supportive scalp therapies.",
       },
       {
-        title: "BAMS & BHMS Doctors",
+        title: "BAMS, BHMS & BUMS Doctors",
         detail: "Combine integrative clinical insights with modern digital trichoscopy, evidence-based trichology evaluation and patient care.",
       },
       {
@@ -127,9 +127,9 @@ export const courses: Course[] = [
         detail: "Doctors preparing to launch a standalone trichology consultation room or collaborate with dermatology & hair centres.",
       },
     ],
-    audience: "Registered doctors (MBBS, BDS, BAMS, BHMS) adding medical trichology and non-surgical hair restoration to their practice.",
+    audience: "Registered doctors (MBBS, BDS, BAMS, BHMS, BUMS) adding medical trichology and non-surgical hair restoration to their practice.",
     eligibility:
-      "Registered medical and dental practitioners (MBBS, BDS, BAMS, BHMS). Share your council registration number during admissions counselling.",
+      "Registered medical and dental practitioners (MBBS, BDS, BAMS, BHMS, BUMS). Share your council registration number during admissions counselling.",
     image: "/courses/pgdmt.jpg",
     modules: [
       {
@@ -224,7 +224,7 @@ export const courses: Course[] = [
       },
     ],
     admissionChecklist: [
-      "Copy of medical/dental degree certificate (MBBS / BDS / BAMS / BHMS)",
+      "Copy of medical/dental degree certificate (MBBS / BDS / BAMS / BHMS / BUMS)",
       "Valid state or national council registration details",
       "Government photo ID (Aadhaar / PAN / Passport)",
       "Recent passport-size photographs",
@@ -234,7 +234,7 @@ export const courses: Course[] = [
     faqs: [
       {
         q: "Who is eligible to enroll in the PGDMT course in Pune?",
-        a: "PGDMT is designed for registered medical and dental practitioners including MBBS, BDS, BAMS and BHMS graduates. Contact our Sinhgad Road, Pune admissions team to confirm your eligibility.",
+        a: "PGDMT is designed for registered medical and dental practitioners including MBBS, BDS, BAMS, BHMS and BUMS graduates. Contact our Sinhgad Road, Pune admissions team to confirm your eligibility.",
       },
       {
         q: "What non-surgical hair procedures are covered in PGDMT?",
@@ -255,28 +255,235 @@ export const courses: Course[] = [
     ],
   },
   {
-    slug: "hair-transplant-technician-course-chtt",
-    code: "CHTT",
-    name: "Certificate Course in Hair Transplant Technician",
+    slug: "pg-diploma-clinical-cosmetology-pgdcc",
+    code: "PGDCC",
+    name: "Post Graduate Diploma in Clinical Cosmetology",
+    category: "doctors",
+    award: "PG Diploma",
+    format: "Comprehensive Theory + Live Clinical Aesthetics & Hands-On Demonstrations",
+    trainingMode: "Offline Classroom + Hands-On Clinic Sessions (Sinhgad Rd, Pune)",
+    seoTitle: "PGDCC Course in Pune | PG Diploma in Clinical Cosmetology for Doctors",
+    seoDescription:
+      "Enroll in the PGDCC Course in Pune (Anand Nagar, Sinhgad Rd) for MBBS, BDS, BAMS, BHMS & BUMS doctors. Learn chemical peels, lasers, acne & scar protocols, pigmentation, microneedling, anti-aging & aesthetic clinic setup.",
+    seoKeywords: [
+      "PGDCC course in Pune",
+      "PG diploma in clinical cosmetology Pune",
+      "clinical cosmetology course for doctors Pune",
+      "aesthetic medicine diploma Sinhgad Road Pune",
+      "laser and chemical peel course for doctors Pune",
+      "PGDCC BAMS BHMS BUMS MBBS BDS Pune",
+    ],
+    summary:
+      "Comprehensive clinical cosmetology diploma for doctors covering chemical peels, acne & scars, pigmentation, lasers, microneedling, trichology, anti-aging orientation and aesthetic clinic setup in Pune.",
+    overview: [
+      "The Post Graduate Diploma in Clinical Cosmetology (PGDCC) at Ariix Institute of Aesthetic Medicine & Surgery (AIAMS), Anand Nagar, Sinhgad Road, Pune is a structured postgraduate training program designed for registered medical and dental practitioners entering non-surgical aesthetic medicine.",
+      "From chemical peels, pigmentation management and acne scar revision to lasers, energy-based devices, microneedling, medical facials, scalp restoration and anti-aging orientation, PGDCC combines evidence-based skin science with supervised practical demonstrations on real clinical workflows.",
+      "Guided by practicing clinicians—including aesthetic physicians, dermatologists, a hair transplant expert and a plastic & cosmetic surgeon—doctors finish with the diagnostic judgment, consent frameworks and operational confidence needed to deliver ethical clinical cosmetology services in Pune and beyond.",
+    ],
+    highlights: [
+      "Chemical peels, pigmentation, melasma & acne scar combination plans",
+      "Lasers & energy-based devices (LHR, Q-switched, RF & resurfacing)",
+      "Microneedling, medical facials, hydradermabrasion & cosmeceuticals",
+      "Anti-aging orientation (Botulinum toxin, dermal fillers & PDO threads)",
+    ],
+    whoItsFor: [
+      {
+        title: "MBBS & General Physicians",
+        detail: "Transition into or expand into Pune's high-demand non-surgical skin, hair and aesthetic medicine market.",
+      },
+      {
+        title: "BDS & Dental Practitioners",
+        detail: "Build structured facial anatomy knowledge, skin rejuvenation expertise and ethical aesthetic consultation skills.",
+      },
+      {
+        title: "BAMS, BHMS & BUMS Doctors",
+        detail: "Add modern clinical cosmetology, peels, lasers, trichology and cosmeceutical science to integrative practice.",
+      },
+      {
+        title: "Future Aesthetic Clinic Owners",
+        detail: "Practitioners planning to launch a full-service skin, hair and laser clinic with solid medico-legal foundations.",
+      },
+    ],
+    audience: "Registered doctors (MBBS, BDS, BAMS, BHMS, BUMS) building a comprehensive practice in clinical cosmetology and non-surgical aesthetics.",
+    eligibility:
+      "Registered medical and dental practitioners (MBBS, BDS, BAMS, BHMS, BUMS). Share your council registration details during admissions counselling.",
+    image: "/images/institute-training.jpg",
+    modules: [
+      {
+        title: "Basics of Clinical Cosmetology & Skin Science",
+        practical: "Fitzpatrick skin typing, consultation mapping & 5-angle clinical photography",
+        topics: [
+          "Skin, hair & nail anatomy, physiology and histology",
+          "Chronological ageing vs. photoageing mechanisms",
+          "Fitzpatrick skin typing & structured clinical skin analysis",
+          "Medical history intake, patient counselling & standardized photography",
+        ],
+      },
+      {
+        title: "Science of Chemical Peels",
+        practical: "Supervised peel selection, priming, neutralisation & frosting review",
+        topics: [
+          "Mechanism & classification: superficial, medium & deep peels",
+          "Glycolic, salicylic, lactic, mandelic, TCA & Jessner's formulations",
+          "Indication-based peel mapping for Indian skin types",
+          "Pre-peel priming, post-peel care & complication management (PIH, burns)",
+        ],
+      },
+      {
+        title: "Acne, Acne Scars & Pigmentation Management",
+        practical: "Case-based multi-modality protocol design for acne & melasma",
+        topics: [
+          "Pathophysiology & grading of acne vulgaris and medical therapy",
+          "Atrophic vs. hypertrophic scars: subcision, peels & microneedling",
+          "Melanogenesis, melasma, periorbital melanosis & PIH protocols",
+          "Designing phased combination skin-brightening regimens",
+        ],
+      },
+      {
+        title: "Lasers & Energy-Based Devices (EBDs)",
+        practical: "Laser safety eyewear drill, parameter logic & device workflow demos",
+        topics: [
+          "Laser physics & safety fundamentals for Diode, Nd:YAG & Alexandrite",
+          "Laser hair reduction parameters, skin cooling & patient selection",
+          "Q-switched Nd:YAG for pigment/tattoos & fractional resurfacing basics",
+          "IPL & Radiofrequency (RF) for non-surgical tightening & rejuvenation",
+        ],
+      },
+      {
+        title: "Microneedling, Medical Facials & Cosmeceuticals",
+        practical: "Automated microneedling, hydradermabrasion & home-care routine builder",
+        topics: [
+          "Manual dermaroller & automated microneedling (collagen induction therapy)",
+          "Hydradermabrasion, diamond microdermabrasion & medical-grade facials",
+          "Actives: retinoids, Vitamin C, niacinamide, azelaic acid, peptides & SPF",
+          "Reading formulation labels & building customized daily skincare plans",
+        ],
+      },
+      {
+        title: "Trichology & Non-Surgical Hair Restoration",
+        practical: "Digital trichoscopy overview & PRP/GFC workflow demonstration",
+        topics: [
+          "Scalp anatomy, hair growth cycle & common alopecia patterns",
+          "Diagnostic trichoscopy & hair-pull assessment basics",
+          "Overview of medical therapy, PRP, GFC & scalp mesotherapy",
+          "Combining skin & hair services inside one aesthetic practice",
+        ],
+      },
+      {
+        title: "Anti-Aging Aesthetics: Injectables & Threads Orientation",
+        practical: "Facial danger-zone mapping, anatomy review & consultation workflow",
+        topics: [
+          "Facial musculature, fat compartments & ageing vectors",
+          "Botulinum toxin principles: upper face indications, dilution & safety",
+          "Hyaluronic acid dermal fillers: needle vs. cannula & vascular safety",
+          "Introduction to PDO threads & non-surgical facial contouring",
+        ],
+      },
+      {
+        title: "Clinic Setup, Ethics & Medico-Legal Practice",
+        practical: "Consent templates, hygiene audit checklist & clinic launch roadmap",
+        topics: [
+          "Equipment planning, sterilisation, clinic layout & inventory workflows",
+          "Informed consent forms, clinical record-keeping & medico-legal safety",
+          "Managing adverse events, patient expectations & ethical scope boundaries",
+          "Ethical practice positioning, retention & service menu structuring",
+        ],
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Core Skin & Aesthetic Theory",
+        detail: "Master cutaneous anatomy, Indian skin-type assessment, cosmeceuticals and evidence-based treatment planning.",
+      },
+      {
+        step: "02",
+        title: "Procedure & Device Labs",
+        detail: "Train on chemical peel workflows, acne/scar protocols, hydradermabrasion, microneedling and laser safety.",
+      },
+      {
+        step: "03",
+        title: "Faculty-Guided Demonstrations",
+        detail: "Learn directly alongside aesthetic physicians, dermatologists and visiting surgical faculty with live case discussions.",
+      },
+      {
+        step: "04",
+        title: "Assessment & Clinic Launch",
+        detail: "Complete practical evaluations, receive consent templates and earn your AIAMS PGDCC diploma.",
+      },
+    ],
+    outcomes: [
+      {
+        title: "Clinical Cosmetology Practice",
+        detail: "Establish or expand a dedicated skin, hair and non-surgical aesthetic consultation practice in Pune.",
+      },
+      {
+        title: "Multi-Speciality Skin & Laser Clinic",
+        detail: "Deliver evidence-based peel, pigmentation, scar, laser and rejuvenation plans within doctor-led clinics.",
+      },
+      {
+        title: "Aesthetic Consultant Role",
+        detail: "Consult at established dermatology centres, cosmetic surgery practices and medical wellness clinics.",
+      },
+      {
+        title: "Foundation for Advanced Specialisation",
+        detail: "Build broad non-surgical mastery before advancing into focused trichology, injectable or surgical fellowships.",
+      },
+    ],
+    admissionChecklist: [
+      "Copy of medical/dental degree certificate (MBBS / BDS / BAMS / BHMS / BUMS)",
+      "Valid state or national council registration details",
+      "Government photo ID (Aadhaar / PAN / Passport)",
+      "Recent passport-size photographs",
+    ],
+    scope:
+      "Which medications, peels, energy-based devices and injectable procedures you may legally perform depends on your medical registration and respective council regulations. PGDCC builds clinical education and practical skill within your statutory scope of practice.",
+    faqs: [
+      {
+        q: "Who is eligible for the PGDCC course in Pune?",
+        a: "PGDCC is open to registered medical and dental graduates including MBBS, BDS, BAMS, BHMS and BUMS doctors. Share your degree and registration details with our Pune admissions desk to confirm eligibility.",
+      },
+      {
+        q: "What is the difference between PGDCC and PGDMT?",
+        a: "PGDCC covers full clinical cosmetology—skin science, chemical peels, acne & scars, pigmentation, lasers, microneedling, medical facials, anti-aging orientation and basic trichology. PGDMT focuses deeply on medical trichology, trichoscopy, alopecia pharmacology and non-surgical hair restoration.",
+      },
+      {
+        q: "Does PGDCC include lasers, peels and anti-aging modules?",
+        a: "Yes. PGDCC covers superficial-to-medium chemical peels, laser/EBD safety and workflows (LHR, Q-switched, RF), microneedling, cosmeceuticals, plus orientation to Botulinum toxin, dermal fillers and PDO threads.",
+      },
+      {
+        q: "Can BUMS doctors apply for PGDCC at AIAMS Pune?",
+        a: "Yes. Registered BUMS practitioners are eligible alongside MBBS, BDS, BAMS and BHMS doctors to apply for PGDCC and PGDMT.",
+      },
+      {
+        q: "How do I check PGDCC fees and upcoming batch dates?",
+        a: "Call +91 74474 24938 or send a WhatsApp enquiry to receive the latest PGDCC syllabus brochure, batch dates and fee structure for our Anand Nagar, Sinhgad Road campus.",
+      },
+    ],
+  },
+  {
+    slug: "certificate-course-hair-transplant-ccht",
+    code: "CCHT",
+    name: "Certificate Course in Hair Transplant",
     category: "workshops",
     award: "Certificate Workshop",
     format: "Intensive Hands-On OT & Follicular Graft Handling Workshop",
     trainingMode: "In-Clinic Practical Workshop (Anand Nagar, Sinhgad Rd, Pune)",
-    seoTitle: "Hair Transplant Technician Course in Pune (CHTT) | AIAMS Workshop",
+    seoTitle: "Certificate Course in Hair Transplant in Pune (CCHT) | AIAMS Workshop",
     seoDescription:
-      "Enroll in the Hair Transplant Technician Course (CHTT) in Pune on Sinhgad Road. Hands-on OT preparation, FUE/FUT assistance, microscopic graft sorting, hydration & patient care.",
+      "Enroll in the Certificate Course in Hair Transplant (CCHT) in Pune on Sinhgad Road. Hands-on OT preparation, FUE/FUT assistance, microscopic graft sorting, hydration & patient care.",
     seoKeywords: [
-      "hair transplant technician course Pune",
-      "CHTT course Pune",
-      "FUE hair transplant assistant training Pune",
+      "certificate course in hair transplant Pune",
+      "CCHT course Pune",
+      "FUE hair transplant workshop Pune",
       "graft sorting workshop Pune",
-      "hair restoration technician training Maharashtra",
+      "hair restoration workshop Maharashtra",
     ],
     summary:
       "Train in sterile operating theatre preparation, follicular graft counting, sorting, hydration and surgical team coordination for hair transplant clinics in Pune.",
     overview: [
-      "Every safe, high-yield hair transplant procedure depends on a disciplined surgical support team. The Certificate Course in Hair Transplant Technician (CHTT) at AIAMS, Sinhgad Road, Pune prepares nursing staff, paramedical learners and aspiring technicians to assist transplant surgeons smoothly across FUE, FUT and DHI workflows.",
-      "Because follicular units remain highly sensitive outside the scalp, poorly trained handling lowers graft survival. CHTT concentrates heavily on practical operating-theatre precision: aseptic room setup, instrument sterilisation, atraumatic graft transfer, magnified sorting (1-hair, 2-hair, multi-hair units), chilled holding solutions and attentive pre- and post-operative patient care.",
+      "Every safe, high-yield hair transplant procedure depends on a disciplined clinical team. The Certificate Course in Hair Transplant (CCHT) at AIAMS, Sinhgad Road, Pune prepares nursing staff, paramedical learners and aspiring hair-restoration professionals to support transplant surgeons smoothly across FUE, FUT and DHI workflows.",
+      "Because follicular units remain highly sensitive outside the scalp, improper handling lowers graft survival. CCHT concentrates heavily on practical operating-theatre precision: aseptic room setup, instrument sterilisation, atraumatic graft transfer, magnified sorting (1-hair, 2-hair, multi-hair units), chilled holding solutions and attentive pre- and post-operative patient care.",
     ],
     highlights: [
       "OT setup, surgical draping, autoclave & biomedical safety",
@@ -290,19 +497,19 @@ export const courses: Course[] = [
         detail: "Transition into high-demand specialist hair restoration operating theatres across Pune and Maharashtra.",
       },
       {
-        title: "Paramedical & OT Technicians",
-        detail: "Add follicular graft handling, FUE/FUT tray readiness and surgical hair clinic assistance to your credentials.",
+        title: "Paramedical & OT Staff",
+        detail: "Add follicular graft handling, FUE/FUT tray readiness and surgical hair clinic support to your credentials.",
       },
       {
         title: "Existing Hair Clinic Staff",
         detail: "Standardise graft preservation, sterilisation logs and pre/post-op patient care workflows inside your clinic.",
       },
       {
-        title: "Aspiring Transplant Assistants",
-        detail: "Eligible learners looking to build a practical, skill-based technical career supporting qualified transplant surgeons.",
+        title: "Aspiring Hair Transplant Assistants",
+        detail: "Eligible learners looking to build a practical, skill-based career supporting qualified transplant surgeons.",
       },
     ],
-    audience: "Aspiring hair transplant technicians, nursing staff (GNM/BSc) and clinic assistants supporting surgeon-led teams.",
+    audience: "Nursing staff (GNM/BSc), paramedical learners and clinic assistants supporting surgeon-led hair transplant teams.",
     eligibility: "Open to nursing/paramedical staff and eligible science or clinic learners. Confirm your background with our Pune admissions team.",
     image: "/courses/chtt.jpg",
     modules: [
@@ -366,16 +573,16 @@ export const courses: Course[] = [
       {
         step: "04",
         title: "Assessment & Certification",
-        detail: "Demonstrate complete OT readiness and patient-care etiquette to earn your AIAMS CHTT certificate.",
+        detail: "Demonstrate complete OT readiness and patient-care etiquette to earn your AIAMS CCHT certificate.",
       },
     ],
     outcomes: [
       {
-        title: "Hair Transplant OT Technician",
+        title: "Hair Transplant OT Support",
         detail: "Work alongside qualified surgeons inside specialist FUE/FUT/DHI hair restoration centres in Pune.",
       },
       {
-        title: "Graft Sorting & Preservation Assistant",
+        title: "Graft Sorting & Preservation Specialist",
         detail: "Manage precision graft counting, chilled storage and implantation tray readiness.",
       },
       {
@@ -389,49 +596,49 @@ export const courses: Course[] = [
       "Two recent passport-size photographs",
     ],
     scope:
-      "Hair transplant surgery (including incisions, extraction decisions and medical prescribing) is performed strictly by qualified, registered doctors. CHTT trains support technicians in sterilisation, preparation, graft care and assistance—it does not authorise anyone to perform surgery independently.",
+      "Hair transplant surgery (including incisions, extraction decisions and medical prescribing) is performed strictly by qualified, registered doctors. CCHT trains clinical support staff in sterilisation, preparation, graft care and assistance—it does not authorise anyone to perform surgery independently.",
     faqs: [
       {
-        q: "Can I perform hair transplants independently after completing CHTT?",
-        a: "No. Hair transplantation is a surgical procedure restricted to qualified registered doctors. CHTT trains you to work as a skilled technician supporting the treating surgeon inside the OT.",
+        q: "Can I perform hair transplants independently after completing CCHT?",
+        a: "No. Hair transplantation is a surgical procedure restricted to qualified registered doctors. CCHT trains you in sterilisation, graft handling and OT support alongside the treating surgeon.",
       },
       {
-        q: "Who should join the CHTT workshop in Pune?",
-        a: "Nurses (GNM/BSc), paramedical staff, existing hair clinic assistants and eligible learners who want specialized technical skills in hair restoration centres.",
+        q: "Who should join the CCHT workshop in Pune?",
+        a: "Nurses (GNM/BSc), paramedical staff, existing hair clinic assistants and eligible learners who want practical skills in hair restoration centres.",
       },
       {
-        q: "Is CHTT practical and hands-on?",
-        a: "Yes. CHTT focuses strongly on sterile tray arrangement, instrument familiarity, graft sorting and hydration drills, plus pre/post-op patient care workflows.",
+        q: "Is CCHT practical and hands-on?",
+        a: "Yes. CCHT focuses strongly on sterile tray arrangement, instrument familiarity, graft sorting and hydration drills, plus pre/post-op patient care workflows.",
       },
       {
-        q: "What is the duration and fee for the CHTT workshop?",
+        q: "What is the duration and fee for the CCHT workshop?",
         a: "Batch schedules and fees vary by workshop intake. Call +91 74474 24938 or send a WhatsApp enquiry to get the latest schedule for our Sinhgad Road, Pune campus.",
       },
     ],
   },
   {
-    slug: "injectables-technician-course-ccit",
-    code: "CCIT",
-    name: "Certificate Course in Injectables Technician",
+    slug: "certificate-course-injectables-cci",
+    code: "CCI",
+    name: "Certificate Course in Injectables",
     category: "workshops",
     award: "Certificate Workshop",
     format: "Practical Tray Setup, Cold-Chain Safety & Clinical Assistance Workshop",
     trainingMode: "In-Clinic Practical Workshop (Anand Nagar, Sinhgad Rd, Pune)",
-    seoTitle: "Injectables Technician Course in Pune (CCIT) | Aesthetic Clinic Support",
+    seoTitle: "Certificate Course in Injectables in Pune (CCI) | AIAMS Workshop",
     seoDescription:
-      "Certificate Course in Injectables Technician (CCIT) in Pune at AIAMS, Sinhgad Rd. Learn sterile tray setup, Botox/filler product handling, cold-chain storage, safety & client aftercare.",
+      "Certificate Course in Injectables (CCI) in Pune at AIAMS, Sinhgad Rd. Learn sterile tray setup, Botox/filler product handling, cold-chain storage, safety & client aftercare.",
     seoKeywords: [
-      "injectables technician course Pune",
-      "CCIT workshop Pune",
+      "certificate course in injectables Pune",
+      "CCI workshop Pune",
       "aesthetic clinic assistant training Pune",
       "Botox filler tray setup course Pune",
-      "medical spa technician course Pune",
+      "injectables workshop Sinhgad Road Pune",
     ],
     summary:
-      "Learn sterile tray setup, cold-chain product handling, safety checklists and client coordination to assist doctors in high-precision aesthetic injectable clinics.",
+      "Learn sterile tray setup, cold-chain product handling, safety checklists and client coordination for high-precision aesthetic injectable clinics in Pune.",
     overview: [
-      "Aesthetic dermatology clinics and medispas offering neuromodulators (Botulinum toxin), hyaluronic acid dermal fillers and skin boosters rely on meticulous clinical assistants to maintain sterile trays, cold-chain integrity, batch documentation and smooth patient journeys.",
-      "The Certificate Course in Injectables Technician (CCIT) at AIAMS, Sinhgad Road, Pune prepares nurses, clinic staff and aesthetic support learners to assist qualified doctors confidently—covering facial anatomy awareness, danger-zone respect, product categories, reconstitution support, emergency kit readiness and standardized before-and-after photography.",
+      "Aesthetic dermatology clinics and medispas offering neuromodulators (Botulinum toxin), hyaluronic acid dermal fillers and skin boosters rely on meticulous clinical staff to maintain sterile trays, cold-chain integrity, batch documentation and smooth patient journeys.",
+      "The Certificate Course in Injectables (CCI) at AIAMS, Sinhgad Road, Pune prepares nurses, clinic staff and aesthetic support learners to assist qualified doctors confidently—covering facial anatomy awareness, danger-zone respect, product categories, reconstitution support, emergency kit readiness and standardized before-and-after photography.",
     ],
     highlights: [
       "Sterile injectable tray, needle gauge & micro-cannula setup",
@@ -449,7 +656,7 @@ export const courses: Course[] = [
         detail: "Upgrade procedure-room hygiene, numbing prep, inventory logging and client aftercare coordination.",
       },
       {
-        title: "Cosmetology Technicians",
+        title: "Cosmetology Practitioners",
         detail: "Expand your employability inside doctor-led aesthetic and anti-ageing clinics across Pune.",
       },
       {
@@ -468,7 +675,7 @@ export const courses: Course[] = [
           "Topographical overview of facial muscles, fat compartments & ageing",
           "Key vascular & nerve danger zones requiring strict physician control",
           "Introduction to neuromodulators (Botox), HA fillers & skin boosters",
-          "Legal & ethical boundaries of an injectables clinic assistant",
+          "Legal & ethical boundaries inside an injectables clinic",
         ],
       },
       {
@@ -506,7 +713,7 @@ export const courses: Course[] = [
       {
         step: "01",
         title: "Clinical & Anatomy Orientation",
-        detail: "Understand injectable categories, facial landmarks and strict assistant scope boundaries.",
+        detail: "Understand injectable categories, facial landmarks and strict clinical scope boundaries.",
       },
       {
         step: "02",
@@ -521,7 +728,7 @@ export const courses: Course[] = [
       {
         step: "04",
         title: "Workshop Completion",
-        detail: "Clear practical evaluation to earn your AIAMS CCIT technician certificate.",
+        detail: "Clear practical evaluation to earn your AIAMS CCI certificate.",
       },
     ],
     outcomes: [
@@ -544,22 +751,22 @@ export const courses: Course[] = [
       "Two recent passport-size photographs",
     ],
     scope:
-      "In India, administering botulinum toxin, dermal fillers and other injectable medications is legally restricted exclusively to qualified, registered medical practitioners. CCIT trains technicians in support, preparation, safety and client care—it does not authorise anyone to inject clients.",
+      "In India, administering botulinum toxin, dermal fillers and other injectable medications is legally restricted exclusively to qualified, registered medical practitioners. CCI trains support staff in preparation, safety and client care—it does not authorise non-doctors to inject clients.",
     faqs: [
       {
-        q: "Will I be allowed to inject Botox or fillers after CCIT?",
-        a: "No. CCIT is strictly a clinical support technician workshop. Only qualified registered doctors inject clients; you are trained to prepare sterile trays, manage cold-chain logs, uphold safety protocols and assist the physician.",
+        q: "Will I be allowed to inject Botox or fillers after CCI?",
+        a: "Only qualified registered doctors may legally inject clients. CCI trains clinic support teams to prepare sterile trays, manage cold-chain logs, uphold safety protocols and assist the physician.",
       },
       {
-        q: "Where can an injectables technician work in Pune?",
-        a: "Trained technicians work alongside dermatologists, plastic surgeons and aesthetic doctors in skin clinics, anti-ageing centres and medispas across Pune and other metro cities.",
+        q: "Where can CCI-trained staff work in Pune?",
+        a: "Graduates work alongside dermatologists, plastic surgeons and aesthetic doctors in skin clinics, anti-ageing centres and medispas across Pune and other metro cities.",
       },
       {
         q: "Do I need prior experience in an aesthetic clinic?",
         a: "Prior clinic or nursing exposure helps, though eligible beginners can also apply. Contact our Sinhgad Road desk to confirm suitability.",
       },
       {
-        q: "Can I combine CHTT and CCIT workshops?",
+        q: "Can I combine CCHT and CCI workshops?",
         a: "Yes. Completing both workshops prepares you to support multi-speciality hair transplant and aesthetic dermatology clinics.",
       },
     ],
@@ -723,29 +930,29 @@ export const courses: Course[] = [
     ],
   },
   {
-    slug: "cosmetology-trichology-technician-diploma-dctt",
-    code: "DCTT",
-    name: "Diploma in Cosmetology & Trichology Technician",
+    slug: "cosmetology-trichology-diploma-dct",
+    code: "DCT",
+    name: "Diploma in Cosmetology & Trichology",
     category: "non-doctors",
     award: "Diploma",
     format: "Comprehensive Skin, Device Safety & Hair Clinic Practical Training",
     trainingMode: "Offline Classroom + Clinic Practical Training (Sinhgad Rd, Pune)",
-    seoTitle: "Diploma in Cosmetology & Trichology Technician in Pune (DCTT)",
+    seoTitle: "Diploma in Cosmetology & Trichology in Pune (DCT) | For Non-Doctors",
     seoDescription:
-      "Enroll in the Diploma in Cosmetology & Trichology Technician (DCTT) in Pune (Anand Nagar, Sinhgad Rd). Skin & scalp analysis, HydraFacial, chemical peels, laser safety & hair care for non-doctors.",
+      "Enroll in the Diploma in Cosmetology & Trichology (DCT) in Pune (Anand Nagar, Sinhgad Rd). Skin & scalp analysis, HydraFacial, chemical peels, laser safety & hair care for non-doctors.",
     seoKeywords: [
       "diploma in cosmetology and trichology Pune",
-      "DCTT course Pune",
+      "DCT course Pune",
       "cosmetology course for non doctors Pune",
-      "skin and hair technician diploma Pune",
+      "skin and hair diploma Pune",
       "cosmetology institute Sinhgad Road Pune",
       "HydraFacial and chemical peel course Pune",
     ],
     summary:
       "A comprehensive career diploma uniting skin cosmetology, modern aesthetic device support and trichology care for clinics and upscale salons in Pune.",
     overview: [
-      "The Diploma in Cosmetology & Trichology Technician (DCTT) at AIAMS, Anand Nagar, Sinhgad Road, Pune is a complete non-doctor career foundation for learners who want to work competently across both skin and hair services inside modern cosmetology clinics, dermatology centres and luxury wellness studios.",
-      "With clinical facials, hydradermabrasion, superficial peels, laser hair reduction support and structured scalp care therapies in continuous demand across Pune, DCTT pairs skin and hair anatomy with hands-on consultation, room turnaround, machine hygiene and client-care workflows—clearly aligned to technician scope of practice.",
+      "The Diploma in Cosmetology & Trichology (DCT) at AIAMS, Anand Nagar, Sinhgad Road, Pune is a complete non-doctor career foundation for learners who want to work competently across both skin and hair services inside modern cosmetology clinics, dermatology centres and luxury wellness studios.",
+      "With clinical facials, hydradermabrasion, superficial peels, laser hair reduction support and structured scalp care therapies in continuous demand across Pune, DCT pairs skin and hair anatomy with hands-on consultation, room turnaround, machine hygiene and client-care workflows—clearly aligned to non-doctor scope of practice.",
     ],
     highlights: [
       "Skin typing, Fitzpatrick assessment & visual scalp analysis",
@@ -763,15 +970,15 @@ export const courses: Course[] = [
         detail: "Move beyond basic parlour facials into clinical-grade skin analysis, hydradermabrasion and scalp care.",
       },
       {
-        title: "Aspiring Clinic Technicians",
-        detail: "Prepare for full-time skin therapist, laser-support assistant and trichology technician roles.",
+        title: "Aspiring Aesthetic Clinic Staff",
+        detail: "Prepare for full-time skin therapist, laser-support assistant and trichology care roles.",
       },
       {
         title: "Salon & Studio Entrepreneurs",
         detail: "Build systematic consultation, hygiene and home-care retail knowledge to upgrade client retention.",
       },
     ],
-    audience: "Students, beauticians, salon therapists and career changers (non-doctors) entering clinical cosmetology and trichology support.",
+    audience: "Students, beauticians, salon therapists and career changers (non-doctors) entering clinical cosmetology and trichology care.",
     eligibility: "Open to non-doctors. Contact our Sinhgad Road, Pune admissions desk for minimum education and upcoming batch details.",
     image: "/courses/dctt.jpg",
     modules: [
@@ -835,12 +1042,12 @@ export const courses: Course[] = [
       {
         step: "04",
         title: "Assessment & Diploma",
-        detail: "Complete practical and hygiene evaluations to earn your AIAMS DCTT technician diploma.",
+        detail: "Complete practical and hygiene evaluations to earn your AIAMS DCT diploma.",
       },
     ],
     outcomes: [
       {
-        title: "Clinical Cosmetology Technician",
+        title: "Clinical Cosmetology Therapist",
         detail: "Work in dermatology clinics, skin studios and medical aesthetic centres across Pune.",
       },
       {
@@ -862,26 +1069,26 @@ export const courses: Course[] = [
       "Two recent passport-size photographs",
     ],
     scope:
-      "Medical diagnoses, prescriptions, invasive treatments and clinical laser/energy settings are handled solely by qualified, registered doctors. Technicians work strictly within supportive aesthetic and care boundaries.",
+      "Medical diagnoses, prescriptions, invasive treatments and clinical laser/energy settings are handled solely by qualified, registered doctors. Non-doctor graduates work strictly within supportive aesthetic and care boundaries.",
     faqs: [
       {
-        q: "Do I need a medical degree to enroll in DCTT in Pune?",
-        a: "No. DCTT is designed specifically for non-doctors, beauticians, salon staff and fresh career starters who want structured training in cosmetology and trichology support.",
+        q: "Do I need a medical degree to enroll in DCT in Pune?",
+        a: "No. DCT is designed specifically for non-doctors, beauticians, salon staff and fresh career starters who want structured training in cosmetology and trichology care.",
       },
       {
-        q: "What is the difference between DCTT and PGDMT?",
-        a: "DCTT is a non-doctor technician diploma focused on clinical facials, hydradermabrasion, device support and hair-care therapies. PGDMT is a postgraduate medical trichology diploma exclusively for registered doctors (MBBS, BDS, BAMS, BHMS).",
+        q: "What is the difference between DCT and PGDMT / PGDCC?",
+        a: "DCT is a non-doctor diploma focused on clinical facials, hydradermabrasion, device support and hair-care therapies. PGDMT and PGDCC are postgraduate diplomas exclusively for registered doctors (MBBS, BDS, BAMS, BHMS, BUMS).",
       },
       {
-        q: "Does DCTT cover both skin and hair training?",
+        q: "Does DCT cover both skin and hair training?",
         a: "Yes. Modules 1 and 2 cover skin cosmetology and aesthetic device support, while Module 3 focuses on scalp evaluation and supportive trichology therapies.",
       },
       {
-        q: "Where can I attend DCTT classes in Pune?",
+        q: "Where can I attend DCT classes in Pune?",
         a: "Classes and practical demonstrations are held at our campus: 2nd Floor, Subhadra Smruti Building, Manikbag, Sinhgad Rd, Anand Nagar, Pune 411051.",
       },
       {
-        q: "How can I check DCTT fees and batch timings?",
+        q: "How can I check DCT fees and batch timings?",
         a: "Call +91 74474 24938 or send a WhatsApp enquiry to get the latest fee sheet and upcoming batch calendar.",
       },
     ],

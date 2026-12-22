@@ -14,7 +14,7 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { categories, coursesIn, type CategoryId } from "@/lib/courses";
+import { categories, courses, coursesIn, type CategoryId } from "@/lib/courses";
 import { courseListJsonLd, faqJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -241,7 +241,7 @@ export function TrackPage({
                       <div>
                         <p className="leading-relaxed text-slate-600">{course.summary}</p>
                         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                          {course.modules.slice(0, 4).map((mod, idx) => (
+                          {course.modules.map((mod, idx) => (
                             <div
                               key={mod.title}
                               className="rounded-xl border border-plum-200/70 bg-plum-50/70 p-4 transition duration-200 hover:bg-plum-100/60"
@@ -287,7 +287,7 @@ export function TrackPage({
               <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">Explore Other Tracks</h2>
             </div>
             <Link href="/courses" className="text-sm font-semibold text-plum-700 hover:underline">
-              View all 5 courses →
+              View all {courses.length} courses →
             </Link>
           </div>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

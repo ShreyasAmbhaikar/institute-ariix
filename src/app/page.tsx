@@ -33,7 +33,7 @@ const slides: Slide[] = [
   {
     eyebrow: "Anand Nagar, Sinhgad Rd, Pune · Admissions Open",
     title: "Ariix Institute of Aesthetic Medicine & Surgery",
-    text: "Clinical, procedure-focused training for medical doctors (PGDMT), clinic technician workshops (CHTT, CCIT), and non-doctor career programs (CMM, DCTT).",
+    text: "Clinical, procedure-focused training for medical doctors (PGDMT, PGDCC), hands-on workshops (CCHT, CCI), and non-doctor career programs (CMM, DCT).",
     href: "/courses",
     cta: "Explore All Courses",
     codes: courses.map((c) => c.code),
@@ -41,22 +41,22 @@ const slides: Slide[] = [
     imageAlt: "Doctors and cosmetology trainees at AIAMS Anand Nagar, Sinhgad Rd, Pune",
   },
   {
-    eyebrow: "For Doctors · MBBS, BDS, BAMS, BHMS",
-    title: "Advance Your Practice with Medical Trichology",
-    text: "Post Graduate Diploma in Medical Trichology (PGDMT) covering trichoscopy, alopecia pharmacology, PRP, GFC and scalp mesotherapy.",
+    eyebrow: "For Doctors · MBBS, BDS, BAMS, BHMS, BUMS",
+    title: "Advance Your Practice in Trichology & Cosmetology",
+    text: "Post Graduate Diplomas in Medical Trichology (PGDMT) and Clinical Cosmetology (PGDCC) covering trichoscopy, PRP, GFC, peels, lasers and anti-aging.",
     href: "/for-doctors",
     cta: "Explore Doctor Track",
-    codes: ["PGDMT"],
+    codes: ["PGDMT", "PGDCC"],
     image: "/courses/pgdmt.jpg",
     imageAlt: "Medical trichology scalp diagnosis with digital trichoscope",
   },
   {
     eyebrow: "For Non-Doctors · Career Programs",
     title: "Launch Your Career in Aesthetics & PMU",
-    text: "Master golden-ratio microblading & micropigmentation (CMM) or earn the Diploma in Cosmetology & Trichology Technician (DCTT).",
+    text: "Master golden-ratio microblading & micropigmentation (CMM) or earn the Diploma in Cosmetology & Trichology (DCT).",
     href: "/for-non-doctors",
     cta: "Explore Career Courses",
-    codes: ["CMM", "DCTT"],
+    codes: ["CMM", "DCT"],
     image: "/courses/cmm.jpg",
     imageAlt: "Precision microblading and brow mapping studio training",
   },
@@ -75,7 +75,7 @@ const reasons = [
   },
   {
     title: "Clear Scope of Practice",
-    text: "Every track defines exact clinical boundaries for doctors versus technicians and cosmetologists.",
+    text: "Every track defines exact clinical boundaries for doctors versus clinic support teams and cosmetologists.",
     Icon: DoctorIcon,
   },
   {
@@ -152,11 +152,11 @@ const faqs = [
   },
   {
     q: "Which courses are offered for Doctors vs. Non-Doctors?",
-    a: "For Doctors we offer the Post Graduate Diploma in Medical Trichology (PGDMT). For Non-Doctors we offer CMM (Microblading & Micropigmentation) and DCTT (Diploma in Cosmetology & Trichology Technician). We also conduct CHTT and CCIT technician workshops.",
+    a: "For Doctors (MBBS, BDS, BAMS, BHMS, BUMS) we offer PGDMT (Medical Trichology) and PGDCC (Clinical Cosmetology). For Non-Doctors we offer CMM (Microblading & Micropigmentation) and DCT (Diploma in Cosmetology & Trichology). We also conduct CCHT and CCI workshops.",
   },
   {
-    q: "Do I need a medical degree for CMM or DCTT?",
-    a: "No. Both CMM and DCTT are designed specifically for non-doctors, beauty professionals and fresh career starters.",
+    q: "Do I need a medical degree for CMM or DCT?",
+    a: "No. Both CMM and DCT are designed specifically for non-doctors, beauty professionals and fresh career starters.",
   },
   {
     q: "How do I check fees, duration and upcoming batch dates?",
@@ -190,7 +190,7 @@ export default function Home() {
               </p>
               <p className="mt-3 leading-relaxed text-slate-600">
                 Every program is tailored to the learner&apos;s background so registered doctors, clinic
-                technicians and career starters train in focused small batches designed for real practice.
+                teams and career starters train in focused small batches designed for real practice.
               </p>
 
               <dl className="mt-7 grid grid-cols-3 gap-4 border-y border-plum-100 py-5">
@@ -199,7 +199,7 @@ export default function Home() {
                   <dd className="mt-0.5 text-xs font-medium text-slate-600">Dedicated Tracks</dd>
                 </div>
                 <div className="border-l border-plum-100 pl-4">
-                  <dt className="font-display text-2xl font-extrabold text-plum-800">05</dt>
+                  <dt className="font-display text-2xl font-extrabold text-plum-800">0{courses.length}</dt>
                   <dd className="mt-0.5 text-xs font-medium text-slate-600">Career Programs</dd>
                 </div>
                 <div className="border-l border-plum-100 pl-4">
@@ -210,7 +210,7 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/about" className="btn btn-primary">Discover {site.shortCode} →</Link>
-                <Link href="/courses" className="btn btn-outline bg-white">Compare All 5 Courses</Link>
+                <Link href="/courses" className="btn btn-outline bg-white">Compare All {courses.length} Courses</Link>
               </div>
             </div>
 

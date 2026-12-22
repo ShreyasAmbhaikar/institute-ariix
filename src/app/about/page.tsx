@@ -10,12 +10,14 @@ import {
 } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { courses } from "@/lib/courses";
+import { founder, teamMembers } from "@/lib/faculty";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: `About ${site.shortCode} – Founder, Mission & Team`,
-  description: `Meet Dr. Abhimanyu Jagtap (Founder & Director) and Dr. Nilima Chavan (Dermatologist) at ${site.legalName} (${site.shortCode}) at Anand Nagar, Sinhgad Road, Pune. Explore our mission and practical training approach.`,
+  title: `About ${site.shortCode} – Founder, Mission & Medical Team`,
+  description: `Meet Dr. Abhimanyu Jagtap (Aesthetic Physician & Trichologist, Founder & Director) and our medical faculty including Dr. Nilima Chavan, Dr. Madhuri Jagtap, Dr. Amit Gupta and Dr. Swapna Athavale at ${site.legalName} (${site.shortCode}), Anand Nagar, Sinhgad Road, Pune.`,
   path: "/about",
 });
 
@@ -27,12 +29,12 @@ const missionPillars = [
   },
   {
     title: "Comprehensive Programs",
-    text: "Focused courses tailored separately for medical doctors (PGDMT), clinic support technicians (CHTT, CCIT) and non-doctors (CMM, DCTT).",
+    text: "Focused courses tailored separately for medical doctors (PGDMT, PGDCC), clinical workshops (CCHT, CCI) and non-doctors (CMM, DCT).",
     Icon: BookOpenIcon,
   },
   {
     title: "Direct Faculty Mentorship",
-    text: "Small-batch cohorts ensure every trainee receives personal feedback, clinical clarity and real-world confidence.",
+    text: "Small-batch cohorts mentored by aesthetic physicians, dermatologists, a hair transplant expert and a plastic & cosmetic surgeon.",
     Icon: DoctorIcon,
   },
   {
@@ -53,7 +55,7 @@ export default function AboutPage() {
       <PageHero
         tall
         title={`About ${site.legalName}`}
-        intro="Discover our overview, founder, mission and medical faculty at our Anand Nagar, Sinhgad Road, Pune campus."
+        intro="Discover our overview, founder, mission and multi-speciality medical faculty at our Anand Nagar, Sinhgad Road, Pune campus."
         trail={[{ name: "About Us", path: "/about" }]}
         backgroundImage="/images/hero-academy.jpg"
         backgroundAlt={`Faculty team at ${site.legalName} in Pune`}
@@ -72,7 +74,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
               At {site.legalName} ({site.shortCode}), we are dedicated to empowering medical professionals, clinic
-              technicians and aspiring cosmetologists with strong clinical fundamentals, practical expertise and a
+              support teams and aspiring cosmetologists with strong clinical fundamentals, practical expertise and a
               commitment to safe client care.
             </p>
             <p className="mt-3 leading-relaxed text-slate-600">
@@ -86,7 +88,7 @@ export default function AboutPage() {
                 <dd className="mt-0.5 text-xs font-medium text-slate-600">Training Tracks</dd>
               </div>
               <div className="border-l border-plum-100 pl-4">
-                <dt className="font-display text-2xl font-extrabold text-plum-800">05</dt>
+                <dt className="font-display text-2xl font-extrabold text-plum-800">0{courses.length}</dt>
                 <dd className="mt-0.5 text-xs font-medium text-slate-600">Career Programs</dd>
               </div>
               <div className="border-l border-plum-100 pl-4">
@@ -142,8 +144,8 @@ export default function AboutPage() {
           <div className="grid items-center gap-8 overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card lg:grid-cols-[0.8fr_1.2fr]">
             <div className="relative aspect-[4/5] bg-plum-100 lg:aspect-auto lg:h-full lg:min-h-[28rem]">
               <Image
-                src="/images/dr-abhimanyu-jagtap.webp"
-                alt="Dr. Abhimanyu Jagtap, Founder & Director and Cosmetologist at AIAMS"
+                src={founder.photo!}
+                alt={`${founder.name}, ${founder.role} – ${founder.titleLine} at ${site.shortCode}`}
                 fill
                 sizes="(min-width: 1024px) 38vw, 95vw"
                 className="object-cover object-top"
@@ -155,21 +157,12 @@ export default function AboutPage() {
                 Our Founder &amp; Director
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                Dr. Abhimanyu Jagtap
+                {founder.name}
               </h2>
               <p className="mt-2 inline-flex items-center rounded-full bg-plum-100 px-3.5 py-1 text-xs font-semibold text-plum-800">
-                Cosmetologist · Founder &amp; Director, {site.shortCode}
+                {founder.titleLine} · {founder.role}, {site.shortCode}
               </p>
-              <p className="mt-5 leading-relaxed text-slate-600">
-                With a vision to elevate practical aesthetic and cosmetology education in Pune, Dr. Abhimanyu Jagtap
-                founded {site.legalName} ({site.shortCode}) to bridge the gap between textbook learning and confident,
-                real-world clinical practice.
-              </p>
-              <p className="mt-3 leading-relaxed text-slate-600">
-                Under his leadership, every course at our Pune campus emphasizes hands-on demonstrations,
-                patient safety, hygiene standards and honest scope-of-practice mentorship—helping both registered
-                doctors and aspiring cosmetologists build sustainable, ethical careers.
-              </p>
+              <p className="mt-5 leading-relaxed text-slate-600">{founder.bio}</p>
             </div>
           </div>
         </Reveal>
@@ -191,7 +184,7 @@ export default function AboutPage() {
             <div className="mt-8 divide-y divide-plum-100 border-y border-plum-100">
               {missionPillars.map(({ title, text, Icon }) => (
                 <div key={title} className="flex items-start gap-4 py-4">
-                  <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-plum-100 text-plum-700">
+                  <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-plum-100 text-plum-700 ring-1 ring-plum-200/80">
                     <Icon className="size-5" />
                   </span>
                   <div>
@@ -224,38 +217,42 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      {/* 4. Our Team — Dr. Nilima Chavan (without duplicating Founder) */}
+      {/* 4. Our Team — 4 Specialists in a Clean 2×2 Grid */}
       <section id="team" className="border-t border-plum-200/70 bg-plum-50 py-16 lg:py-20">
-        <Reveal className="container-x max-w-4xl">
-          <div className="text-center">
+        <Reveal className="container-x">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-wide text-plum-600">Faculty &amp; Mentors</p>
             <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Our Team</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Learn under practicing clinicians dedicated to dermatology, aesthetics and hands-on mentorship.
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Learn under practicing clinicians spanning dermatology, aesthetic medicine, hair transplantation and
+              plastic, reconstructive &amp; cosmetic surgery.
             </p>
           </div>
 
-          <article className="mt-10 flex flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card sm:flex-row">
-            <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 px-8 py-10 text-center text-white sm:w-64">
-              <span className="grid size-24 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-3xl font-extrabold text-gold-300">
-                NC
-              </span>
-              <span className="mt-4 text-xs font-semibold tracking-wide text-plum-100">
-                MBBS, DDV
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col justify-center p-8 sm:p-10">
-              <p className="text-xs font-semibold text-plum-600">MBBS, DDV</p>
-              <h3 className="mt-1 text-2xl font-bold text-slate-900">Dr. Nilima Chavan</h3>
-              <p className="mt-1 text-sm font-medium text-plum-800">Dermatologist · Faculty Mentor</p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Dr. Nilima Chavan (MBBS, DDV) is a respected dermatologist and skin specialist in Pune focused on
-                evidence-based dermatology, scalp health and non-surgical aesthetics. Known for her clinical precision
-                and genuine patient care, she brings practical diagnostic clarity and thoughtful mentorship to
-                learners serving Anand Nagar, Sinhgad Road, Kothrud, Warje, Dhankawadi, Katraj, Deccan and across Pune.
-              </p>
-            </div>
-          </article>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {teamMembers.map((member, idx) => (
+              <Reveal key={member.id} delay={idx * 70}>
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card transition duration-200 hover:-translate-y-0.5 sm:flex-row">
+                  <div className="flex shrink-0 flex-col items-center justify-center bg-plum-900 bg-pattern-plum px-6 py-8 text-center text-white sm:w-44">
+                    <span className="grid size-20 place-items-center rounded-full border-2 border-gold-300/70 bg-white/10 font-display text-2xl font-extrabold text-gold-300">
+                      {member.initials}
+                    </span>
+                    {member.qualification && (
+                      <span className="mt-3 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-plum-100">
+                        {member.qualification}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
+                    <p className="text-xs font-semibold text-plum-600">{member.role}</p>
+                    <h3 className="mt-1 text-xl font-bold text-slate-900">{member.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-plum-800">{member.titleLine}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{member.bio}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </Reveal>
       </section>
 

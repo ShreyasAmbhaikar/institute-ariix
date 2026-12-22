@@ -11,7 +11,7 @@ import { courseListJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Cosmetology & Trichology Courses in Pune | AIAMS Sinhgad Rd",
   description:
-    "Compare cosmetology and trichology courses in Pune: PGDMT for doctors, CHTT and CCIT technician workshops, CMM and DCTT for non-doctors at Anand Nagar, Sinhgad Road.",
+    "Compare cosmetology and trichology courses in Pune: PGDMT & PGDCC for doctors, CCHT and CCI workshops, CMM and DCT for non-doctors at Anand Nagar, Sinhgad Road.",
   path: "/courses",
 });
 

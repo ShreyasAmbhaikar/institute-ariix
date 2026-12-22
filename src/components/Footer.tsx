@@ -51,8 +51,8 @@ export function Footer() {
           <h2 className="mb-4 font-display text-base font-bold text-white">Programs &amp; Info</h2>
           <ul className="space-y-2.5">
             {[
-              { href: "/for-doctors", label: "For Doctors (PGDMT)" },
-              { href: "/workshops", label: "Technician Workshops" },
+              { href: "/for-doctors", label: "For Doctors (PGDMT & PGDCC)" },
+              { href: "/workshops", label: "Workshops (CCHT & CCI)" },
               { href: "/for-non-doctors", label: "For Non-Doctors" },
               { href: "/about", label: "About AIAMS" },
               { href: "/contact", label: "Contact Us" },
