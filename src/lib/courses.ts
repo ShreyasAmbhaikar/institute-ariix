@@ -52,7 +52,7 @@ export const categories: CategoryMeta[] = [
     label: "For Doctors",
     href: "/for-doctors",
     headline: "Postgraduate Medical Trichology & Clinical Cosmetology for Doctors",
-    blurb: "PGDMT and PGDCC programs covering trichoscopy, non-surgical hair restoration, chemical peels, lasers, skin aesthetics and clinical practice in Pune.",
+    blurb: "Postgraduate diploma programs covering trichoscopy, non-surgical hair restoration, chemical peels, lasers, skin aesthetics and clinical practice in Pune.",
     eligibilitySummary: "MBBS, BDS, BAMS, BHMS, BUMS & registered medical graduates",
     image: "/courses/pgdmt.jpg",
   },
@@ -61,7 +61,7 @@ export const categories: CategoryMeta[] = [
     label: "Workshops",
     href: "/workshops",
     headline: "Focused Hair Transplant & Injectables Workshops",
-    blurb: "Intensive hands-on certificate workshops in hair transplant workflows (CCHT) and aesthetic injectables assistance (CCI) in Pune.",
+    blurb: "Intensive hands-on certificate workshops in hair transplant workflows and aesthetic injectables assistance in Pune.",
     eligibilitySummary: "Clinic staff, nursing/paramedical learners & aspiring aesthetic professionals",
     image: "/courses/chtt.jpg",
   },
@@ -70,7 +70,7 @@ export const categories: CategoryMeta[] = [
     label: "For Non-Doctors",
     href: "/for-non-doctors",
     headline: "Career Programs in Cosmetology, Trichology & PMU",
-    blurb: "Job-ready certificate and diploma courses in microblading & micropigmentation (CMM) and cosmetology & trichology (DCT) in Pune.",
+    blurb: "Job-ready certificate and diploma programs in microblading, micropigmentation, cosmetology and trichology in Pune.",
     eligibilitySummary: "Beauticians, salon professionals, graduates & career starters",
     image: "/courses/cmm.jpg",
   },
@@ -774,7 +774,7 @@ export const courses: Course[] = [
   {
     slug: "microblading-micropigmentation-course-cmm",
     code: "CMM",
-    name: "Certificate Course in Microblading & Micropigmentation",
+    name: "Certificate in Microblading & Micropigmentation",
     category: "non-doctors",
     award: "Certificate",
     format: "Hands-On Studio Practice on Latex Skins & Supervised Models",
@@ -793,7 +793,7 @@ export const courses: Course[] = [
     summary:
       "Build mastery in golden-ratio brow mapping, pigment colour theory, manual microblading hair strokes, ombré brows and lip micropigmentation in Pune.",
     overview: [
-      "Semi-permanent makeup (PMU / SPMU) is among the highest-demand, highest-margin specialist services in Pune's beauty and aesthetics sector. The Certificate Course in Microblading & Micropigmentation (CMM) at AIAMS, Anand Nagar, Sinhgad Road gives beginners, makeup artists and salon professionals structured, hygiene-first mastery from facial geometry to healed pigment retention.",
+      "Semi-permanent makeup (PMU / SPMU) is among the highest-demand, highest-margin specialist services in Pune's beauty and aesthetics sector. The Certificate in Microblading & Micropigmentation (CMM) at AIAMS, Anand Nagar, Sinhgad Road gives beginners, makeup artists and salon professionals structured, hygiene-first mastery from facial geometry to healed pigment retention.",
       "Rather than rushing into live work, training progresses deliberately: skin depth control on practice latex, precision golden-ratio caliper mapping, Fitzpatrick undertone correction, crisp manual microblading strokes, machine ombré/powder brows, lip neutralisation and blush, plus an introduction to hairline and scalp micropigmentation (SMP).",
     ],
     highlights: [

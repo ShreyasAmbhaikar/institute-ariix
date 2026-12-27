@@ -152,7 +152,7 @@ const faqs = [
   },
   {
     q: "Which courses are offered for Doctors vs. Non-Doctors?",
-    a: "For Doctors (MBBS, BDS, BAMS, BHMS, BUMS) we offer PGDMT (Medical Trichology) and PGDCC (Clinical Cosmetology). For Non-Doctors we offer CMM (Microblading & Micropigmentation) and DCT (Diploma in Cosmetology & Trichology). We also conduct CCHT and CCI workshops.",
+    a: "For Doctors (MBBS, BDS, BAMS, BHMS, BUMS) we offer Post Graduate Diploma in Medical Trichology (PGDMT) and Post Graduate Diploma in Clinical Cosmetology (PGDCC). For Non-Doctors we offer Certificate in Microblading & Micropigmentation (CMM) and Diploma in Cosmetology & Trichology (DCT). We also conduct Certificate Course in Hair Transplant (CCHT) and Certificate Course in Injectables (CCI) workshops.",
   },
   {
     q: "Do I need a medical degree for CMM or DCT?",
@@ -326,8 +326,16 @@ export default function Home() {
               <div className="relative">
                 <h3 className="text-2xl font-bold text-white">{category.label}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-plum-50/90">{category.blurb}</p>
-                <p className="mt-4 text-sm font-semibold text-gold-300">
-                  {coursesIn(category.id).map((c) => c.code).join(" · ")} →
+                <ul className="mt-4 space-y-1.5 border-t border-white/15 pt-4 text-sm font-semibold text-gold-300">
+                  {coursesIn(category.id).map((c) => (
+                    <li key={c.slug} className="flex items-start gap-2 leading-snug">
+                      <span aria-hidden className="mt-0.5 text-gold-400">•</span>
+                      <span>{c.name}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-200 transition-transform duration-200 group-hover:translate-x-1">
+                  Explore Track →
                 </p>
               </div>
             </Link>

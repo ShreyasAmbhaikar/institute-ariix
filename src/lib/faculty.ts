@@ -39,8 +39,8 @@ export const teamMembers: FacultyMember[] = [
     name: "Dr. Madhuri Jagtap",
     initials: "MJ",
     role: "Faculty Mentor",
-    titleLine: "Aesthetic Physician",
-    bio: "Experienced aesthetic physician guiding trainees in non-surgical facial aesthetics, skin rejuvenation protocols, client assessment and safe clinical cosmetology workflows tailored to modern Indian skin types.",
+    titleLine: "Cosmetologist, PMU & Laser Expert",
+    bio: "Experienced cosmetologist, PMU and laser expert guiding trainees in semi-permanent makeup, laser safety workflows, skin rejuvenation protocols and safe clinical cosmetology tailored to modern Indian skin types.",
   },
   {
     id: "dr-amit-gupta",
