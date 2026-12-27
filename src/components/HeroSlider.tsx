@@ -54,8 +54,9 @@ export function HeroSlider({ slides, phoneHref }: { slides: Slide[]; phoneHref: 
                 src={slide.image}
                 alt={slide.imageAlt}
                 fill
-                loading="eager"
+                loading={i === 0 ? "eager" : "lazy"}
                 priority={i === 0}
+                fetchPriority={i === 0 ? "high" : "low"}
                 sizes="100vw"
                 className="object-cover object-top"
               />

@@ -9,12 +9,13 @@ export const site = {
   tagline: "Aesthetic Medicine & Surgery (AIAMS)",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")
+    (vercelUrl ? `https://${vercelUrl}` : "https://aiamsaestheticinstitute.com")
   ).replace(/\/$/, ""),
   description:
     "Ariix Institute of Aesthetic Medicine & Surgery (AIAMS) on Sinhgad Road, Anand Nagar, Pune. PGDMT & PGDCC for MBBS, BDS, BAMS, BHMS & BUMS doctors, hair transplant & injectables workshops (CCHT, CCI), microblading (CMM) and cosmetology diploma (DCT).",
   keywords: [
     "Ariix Institute of Aesthetic Medicine & Surgery",
+    "AIAMS Aesthetic Institute",
     "AIAMS Pune",
     "cosmetology institute in Pune",
     "cosmetology courses Sinhgad Road Pune",

@@ -23,8 +23,9 @@ export default function ContactPage() {
       />
 
       {/* Unified Quick Contact Channels Strip */}
-      <section className="bg-plum-50 py-14">
+      <section aria-labelledby="quick-contact-heading" className="bg-plum-50 py-14">
         <Reveal className="container-x">
+          <h2 id="quick-contact-heading" className="sr-only">Direct Contact Channels</h2>
           <div className="overflow-hidden rounded-2xl border border-plum-200/80 bg-white shadow-card">
             <div className="grid divide-y divide-plum-100 md:grid-cols-3 md:divide-x md:divide-y-0">
               <a
@@ -86,7 +87,7 @@ export default function ContactPage() {
       {/* Full Campus Info + Embedded Map */}
       <section className="bg-white">
         <Reveal>
-          <Location />
+          <Location headingAs="h2" />
         </Reveal>
       </section>
     </>

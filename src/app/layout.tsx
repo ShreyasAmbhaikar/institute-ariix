@@ -7,15 +7,16 @@ import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
 import { TopBar } from "@/components/TopBar";
 import { courseMenu } from "@/lib/courses";
-import { organizationJsonLd } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,6 +26,17 @@ export const metadata: Metadata = {
   keywords: site.keywords,
   applicationName: site.name,
   category: "education",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   formatDetection: { telephone: false },
   other: {
     "geo.region": "IN-MH",
@@ -48,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <TopBar />
         <Header logo={<Logo />} menu={courseMenu} phoneHref={site.phoneHref} />
         <main id="main" className="flex-1">{children}</main>

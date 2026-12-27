@@ -45,7 +45,16 @@ export const organizationJsonLd = {
   url: site.url,
   description: site.description,
   telephone: site.phone.replace(/\s/g, ""),
+  logo: `${site.url}/logo.png`,
   image: `${site.url}/opengraph-image`,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: `${site.address.street}, ${site.address.locality}`,
@@ -62,6 +71,17 @@ export const organizationJsonLd = {
   hasMap: mapLink,
   areaServed: site.areasServed,
   ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.href) }),
+};
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  url: site.url,
+  name: site.legalName,
+  alternateName: site.shortCode,
+  inLanguage: "en-IN",
+  publisher: { "@id": organizationId },
 };
 
 export const courseJsonLd = (course: Course) => ({

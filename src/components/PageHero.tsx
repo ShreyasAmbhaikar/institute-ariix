@@ -34,6 +34,7 @@ export function PageHero({
         alt={backgroundAlt ?? title}
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />

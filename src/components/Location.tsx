@@ -2,7 +2,7 @@ import { fullAddress, mapEmbed, mapLink, site } from "@/lib/site";
 import { ClockIcon, PhoneIcon, PinIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
-export function Location() {
+export function Location({ headingAs: Heading = "h3" }: { headingAs?: "h2" | "h3" }) {
   return (
     <div className="container-x py-16 lg:py-20">
       <Reveal>
@@ -10,7 +10,7 @@ export function Location() {
         <div className="flex flex-col justify-between bg-linear-to-br from-plum-900 via-plum-800 to-plum-700 p-8 text-white sm:p-10">
           <div>
             <p className="text-xs font-semibold tracking-wide text-gold-300">Campus Location</p>
-            <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{site.branch}</h3>
+            <Heading className="mt-2 text-2xl font-bold sm:text-3xl">{site.branch}</Heading>
             <ul className="mt-7 space-y-5 text-sm text-plum-100/95">
               <li className="flex gap-3.5">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 text-gold-300">
